@@ -1,0 +1,99 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: veritas-claims-rag-mcp
+  labels:
+    app.kubernetes.io/name: veritas-claims-rag-mcp
+    app.kubernetes.io/component: mcp-server
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "10"
+        autoscaling.knative.dev/target: "20"
+    spec:
+      containerConcurrency: 20
+      timeoutSeconds: 300
+      containers:
+        - name: veritas-mcp
+          image: ghcr.io/veritas-claims/veritas-claims-rag-mcp:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              memory: 2048Mi
+              cpu: "2"
+            requests:
+              memory: 512Mi
+              cpu: "500m"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          env:
+            - name: ENVIRONMENT
+              value: "production"
+            - name: REQUIRE_AUTH
+              value: "true"
+            - name: DB_PATH
+              value: "/app/data/veritas_ledger.db"
+            - name: AUDIT_LOG_DIR
+              value: "/app/audit_logs"
+            - name: AUDIT_LOG_MAX_RETENTION_DAYS
+              value: "30"
+            - name: AUDIT_LOG_MAX_SIZE_MB
+              value: "500"
+            - name: GEMINI_MODEL_NAME
+              value: "gemini-3.8-flash-high"
+            - name: PLAN_SIGNING_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: veritas-claims-secrets
+                  key: PLAN_SIGNING_SECRET
+            - name: VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: veritas-claims-secrets
+                  key: VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET
+            - name: MCP_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: veritas-claims-secrets
+                  key: MCP_API_KEY
+          volumeMounts:
+            - name: veritas-data
+              mountPath: /app/data
+            - name: veritas-audit-logs
+              mountPath: /app/audit_logs
+            - name: tmp-ephemeral
+              mountPath: /tmp
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 30
+            timeoutSeconds: 5
+      volumes:
+        - name: veritas-data
+          persistentVolumeClaim:
+            claimName: veritas-claims-data-pvc
+        - name: veritas-audit-logs
+          persistentVolumeClaim:
+            claimName: veritas-claims-audit-pvc
+        - name: tmp-ephemeral
+          emptyDir:
+            sizeLimit: 64Mi

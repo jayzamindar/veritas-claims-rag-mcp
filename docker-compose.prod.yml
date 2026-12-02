@@ -1,0 +1,56 @@
+services:
+  veritas-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: veritas-claims-rag-mcp:${IMAGE_TAG:-latest}
+    container_name: veritas-claims-rag-mcp-prod
+    user: "10001:10001"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2048m
+    memswap_limit: 2048m
+    cpus: "2.0"
+    pids_limit: 256
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:${HOST_PORT:-8080}:8080"
+    environment:
+      ENVIRONMENT: production
+      REQUIRE_AUTH: "true"
+      PORT: "8080"
+      DB_PATH: /app/data/veritas_ledger.db
+      AUDIT_LOG_DIR: /app/audit_logs
+      AUDIT_LOG_MAX_RETENTION_DAYS: ${AUDIT_LOG_MAX_RETENTION_DAYS:-30}
+      AUDIT_LOG_MAX_SIZE_MB: ${AUDIT_LOG_MAX_SIZE_MB:-500}
+      GEMINI_MODEL_NAME: ${GEMINI_MODEL_NAME:-gemini-3.8-flash-high}
+      PLAN_SIGNING_SECRET: ${PLAN_SIGNING_SECRET:?PLAN_SIGNING_SECRET must be set}
+      VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET: ${VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET:?VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET must be set}
+      MCP_API_KEY: ${MCP_API_KEY:?MCP_API_KEY must be set}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ./data:/app/data:rw
+      - ./audit_logs:/app/audit_logs:rw
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

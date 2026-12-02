@@ -30,16 +30,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     AUDIT_LOG_DIR="/app/audit_logs" \
     PORT="8080"
 
-RUN groupadd --gid 10001 veritas \
-    && useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --create-home veritas \
+RUN groupadd --gid 10001 sentinel \
+    && useradd --uid 10001 --gid 10001 --shell /usr/sbin/nologin --create-home sentinel \
     && mkdir -p /app/data /app/audit_logs /app/config /app/prompts \
-    && chown -R veritas:veritas /app
+    && chown -R sentinel:sentinel /app
 
 WORKDIR /app
 
-COPY --from=builder --chown=veritas:veritas /opt/venv /opt/venv
-COPY --chown=veritas:veritas config ./config
-COPY --chown=veritas:veritas prompts ./prompts
+COPY --from=builder --chown=sentinel:sentinel /opt/venv /opt/venv
+COPY --chown=sentinel:sentinel config ./config
+COPY --chown=sentinel:sentinel prompts ./prompts
 
 USER 10001:10001
 

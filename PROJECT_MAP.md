@@ -16,12 +16,16 @@
 - `docs/PRD.md` — Product KPIs, FS-1 to FS-8, v1 scope
 - `docs/TRD.md` — Pydantic v2 contracts, payout math, HMAC, MCP specs
 - `docs/ARCHITECTURE.md` — C4, HITL governance, SQLite MVCC Mermaid diagrams
+- `docs/MANUAL_TESTING_GUIDE.md` — Windows PowerShell & POSIX Bash live demo & boundary probe runbook
+- `docs/EPHEMERAL_LEDGER_ARCHITECTURE.md` — Serverless ephemeral storage, SQLite WAL & persistent volume sync guide
+- `docs/MONITORING_AND_OBSERVABILITY.md` — Four Golden Signals, OpenTelemetry spans/metrics, AI/security thresholds & runbooks
 
-## Source & Tests (Implementation Phase 7.1–7.4 Complete)
+## Source & Tests (Implementation Phase 8 Complete)
 - `pyproject.toml` — PEP 517/621 packaging, `pytest-timeout`, warning filters, `ruff`, `mypy`, CLI script
 - `.env.example` / `uv.lock` — Clean env template & deterministic lockfile
 - `.github/workflows/ci.yml` — Matrix CI (Py 3.13 blocking + 3.14 non-blocking), `ruff`, `mypy`, `pytest >= 90%`, `pip-audit`, PEP 639 license gate, scoped secret scan
-- `Dockerfile` / `docker-compose.yml` / `.dockerignore` — Non-root `python:3.13-slim` multi-stage build, read-only container, persistent SQLite/audit volumes, health probes
+- `Dockerfile` / `Dockerfile.serverless` / `docker-compose.yml` / `docker-compose.prod.yml` / `.dockerignore` — Non-root `sentinel` (`UID 10001`), `read_only: true`, `2048m` cap, persistent SQLite/audit volumes
+- `deploy/veritas-claims-rag-mcp-deploy.sh` / `deploy/serverless-container.yaml` — Turnkey cloud deploy script (`--dry-run`, `--validate`) & Knative/Cloud Run scale-to-zero manifest
 - `config/policy_mappings.json` — Deterministic policy catalog (`auto`, `homeowners`, `renters`, `commercial_property`)
 - `prompts/modules/` — Runtime PromptOps modules (`system_core`, `fallback_parser`, `claims_intake`, `coverage_exclusion_rag`, `siu_fraud_triage`, `guardrails_payout`)
 - `src/veritas_claims_rag_mcp/__init__.py` — Package root & compatibility shims
@@ -35,4 +39,5 @@
 - `src/veritas_claims_rag_mcp/reasoner/` — `prompt_compiler.py`, `client.py`, `openrouter.py`, `resilience.py`
 - `src/veritas_claims_rag_mcp/ledger/` — `metrics.py` (`InMemoryClaimsLedger`), `rotator.py` (`audit-YYYY-MM-DD.jsonl` 50MB/30d/500MB), `store.py` (SQLite WAL, per-op `FileLock`, MVCC reads, `user_version=2`, checkpoints, HMAC-SHA256)
 - `src/veritas_claims_rag_mcp/mcp/` — `server_stdio.py` (UTF-8 framing, `tools/*`, `prompts/*`, `resources/*`), `server_sse.py` (ASGI 10MB guard, auth, `uvicorn.access` filter, WAL drain)
-- `tests/` — `test_phase1_foundation.py`, `test_phase2_*.py`, `test_reasoner.py`, `test_phase4_guardrails_rag.py`, `test_mcp.py`, `test_observability_ledger.py`, `test_phase7_verification.py` (50 tests, 0 warnings, 93.39% cov)
+- `evals/golden_cases.json` — Veritas Claims deterministic golden evaluation dataset (`EVAL-001`–`EVAL-005`)
+- `tests/` — `test_phase1_foundation.py`, `test_phase2_*.py`, `test_reasoner.py`, `test_phase4_guardrails_rag.py`, `test_mcp.py`, `test_observability_ledger.py`, `test_phase7_verification.py`, `test_golden_evals.py`, `test_phase8_deployment.py` (60 tests, 0 warnings, 93.39% cov)

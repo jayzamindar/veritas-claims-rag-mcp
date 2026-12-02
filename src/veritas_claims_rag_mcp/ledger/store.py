@@ -48,8 +48,17 @@ def verify_plan_signature(
     now_utc: datetime | None = None,
 ) -> bool:
     """Verify HMAC-SHA256 signature in constant time and check anti-replay expiration."""
+    if not signing_secret.strip() or not plan.plan_digest or not plan.plan_signature:
+        return False
+
+    issued = plan.issued_at.astimezone(UTC)
+    expires = plan.expires_at.astimezone(UTC)
+    ttl_seconds = (expires - issued).total_seconds()
+    if ttl_seconds <= 0 or ttl_seconds > 300:
+        return False
+
     current = (now_utc or datetime.now(UTC)).astimezone(UTC)
-    if current >= plan.expires_at.astimezone(UTC):
+    if current >= expires:
         return False
 
     canonical_bytes = canonical_plan_json(plan).encode("utf-8")

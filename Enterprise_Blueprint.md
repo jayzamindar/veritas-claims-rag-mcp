@@ -168,19 +168,19 @@ Every phase in this blueprint must satisfy the following **Definition of Done (D
 - [x] **7.2 Multi-Version GitHub Actions CI, Quality Gates, Secret & Supply-Chain Scanning:** Configure GitHub Actions workflow running matrix tests across Python 3.13 (primary blocking) and 3.14 (`continue-on-error: true` until upstream wheels stabilize) on `ubuntu-latest`, executing `ruff`, `mypy`, and quiet `pytest` coverage checks alongside `pip-audit` (dependency vulnerability scanning), pinned lockfile hash verification (`uv.lock` / `requirements.lock`), PEP 639-aware license compliance audit via `importlib.metadata` (allowing permissive `MIT`, `Apache-2.0`, `BSD`, `ISC`, `PSF-2.0`, `MPL-2.0`, `0BSD` and rejecting copyleft `GPL`/`AGPL`/`LGPL`/`SSPL`), scoped secret-scanning checks (excluding `.github/workflows/ci.yml` and honoring `# pragma: allowlist secret` in test fixtures), and mandatory live green GitHub Actions verification (`gh run list`) on every push and PR to gate each module before advancing. *(Note: During Phase 0 and Phase 1 before application source code is generated under `src/`, static validation syntax analysis must run exclusively on Markdown hyperlinked integrity, schema validation files, and configuration syntax, preventing empty directory tool errors. Remote GitHub Actions CI becomes mandatory for all subsequent tasks once Phase 7.2 is complete.)*
 - [x] **7.3 Code Coverage Reporting:** Enforce automated coverage gates via `pytest --cov=src/veritas_claims_rag_mcp --cov-fail-under=90`.
 - [x] **7.4 Multi-Stage Non-Root Docker Packaging:** Author minimal, secure, non-root `Dockerfile` (< 75MB image size) and `docker-compose.yml` hosting the MCP SSE server with persistent SQLite volume and health probes.
-- [ ] **7.5 Container Build & Live Health Probe Verification:** Build Docker image (`veritas-claims-rag-mcp:latest`) and validate live HTTP 200 on `/health` probe within container runtime.
-- [ ] **7.6 Manual Testing & Live Data Demo Runbook:** Author `docs/MANUAL_TESTING_GUIDE.md` grounded strictly in actual shipped `src/veritas_claims_rag_mcp/` schemas, CLI flags, HTTP endpoints, and `samples/` fixtures. Must include **both Windows PowerShell and POSIX Bash** copy-pasteable commands, concrete multi-field JSON test payloads, and exact expected responses across: (1) **Local CLI Dry-Run & Live Audit** (clean happy-path fixture + high-risk/contradiction/quarantine fixture); (2) **Domain Policy / Math Rejection Payload** (verifying deterministic threshold rejection); (3) **End-to-End Live Pipeline Walkthrough with Concrete Data** (adapted to the project's architecture—e.g., for RAG/MCP: *Start Service → Ingest Multi-Document Data → Retrieve/Audit with Citations → Verify SQLite WAL / Vector Store Persistence*; for Direct SDK/Multi-Agent: *Submit Payload → Trace Agent/Guardrail Hops → Verify HITL Quarantine & HMAC Seal*); and (4) **Security & Transport Boundary Probes** (`/health` & `/ready` HTTP 200, missing/invalid API key HTTP 401, oversized `> 10MB` payload HTTP 413, and `stdio` JSON-RPC check if MCP is enabled). **CI Secret-Scanner Safety Rule:** All example API keys and signing secrets in `docs/MANUAL_TESTING_GUIDE.md` must use short, clearly synthetic placeholders (e.g., `local-demo-key`, `local-demo-secret`) that never trigger automated secret-scanning gates.
-- [ ] **7.7 Deterministic Golden Evaluation Gate (`evals/golden_cases.json`):** Validate the shipped reasoning and guardrail pipeline against `evals/golden_cases.json` (`EVAL-001` through `EVAL-005`) via automated `pytest` / eval runner so prompt updates, schema edits, or model swaps never regress canonical `ActionType` classification, 1–5 risk tiers, deterministic safety floors, or quarantine rules.
+- [x] **7.5 Container Build & Live Health Probe Verification:** Build Docker image (`veritas-claims-rag-mcp:latest`) and validate live HTTP 200 on `/health` probe within container runtime.
+- [x] **7.6 Manual Testing & Live Data Demo Runbook:** Author `docs/MANUAL_TESTING_GUIDE.md` grounded strictly in actual shipped `src/veritas_claims_rag_mcp/` schemas, CLI flags, HTTP endpoints, and `samples/` fixtures. Must include **both Windows PowerShell and POSIX Bash** copy-pasteable commands, concrete multi-field JSON test payloads, and exact expected responses across: (1) **Local CLI Dry-Run & Live Audit** (clean happy-path fixture + high-risk/contradiction/quarantine fixture); (2) **Domain Policy / Math Rejection Payload** (verifying deterministic threshold rejection); (3) **End-to-End Live Pipeline Walkthrough with Concrete Data** (adapted to the project's architecture—e.g., for RAG/MCP: *Start Service → Ingest Multi-Document Data → Retrieve/Audit with Citations → Verify SQLite WAL / Vector Store Persistence*; for Direct SDK/Multi-Agent: *Submit Payload → Trace Agent/Guardrail Hops → Verify HITL Quarantine & HMAC Seal*); and (4) **Security & Transport Boundary Probes** (`/health` & `/ready` HTTP 200, missing/invalid API key HTTP 401, oversized `> 10MB` payload HTTP 413, and `stdio` JSON-RPC check if MCP is enabled). **CI Secret-Scanner Safety Rule:** All example API keys and signing secrets in `docs/MANUAL_TESTING_GUIDE.md` must use short, clearly synthetic placeholders (e.g., `local-demo-key`, `local-demo-secret`) that never trigger automated secret-scanning gates.
+- [x] **7.7 Deterministic Golden Evaluation Gate (`evals/golden_cases.json`):** Validate the shipped reasoning and guardrail pipeline against `evals/golden_cases.json` (`EVAL-001` through `EVAL-005`) via automated `pytest` / eval runner so prompt updates, schema edits, or model swaps never regress canonical `ActionType` classification, 1–5 risk tiers, deterministic safety floors, or quarantine rules.
 
 ---
 
 ### Phase 8: [UNIVERSAL CORE / DEPLOYMENT PROFILE] Turnkey Standard Enterprise Cloud (AWS / Azure / Kubernetes) Production Deployment
 *Goal: Package and blueprint deployment options for Standard Enterprise Cloud (AWS / Azure / Kubernetes) compute environments.*
 
-- [ ] **8.1 Turnkey Compute Deployment Blueprint:** Author `deploy/veritas-claims-rag-mcp-deploy.sh` and `docker-compose.prod.yml` configured for Standard Enterprise Cloud (AWS / Azure / Kubernetes), hard-capping container memory at 2048MB (`mem_limit: 2048m`).
-- [ ] **8.2 Serverless Container Blueprint:** Author serverless container deployment configuration and Dockerfile for zero-server, pay-per-request execution.
-- [ ] **8.3 Ephemeral Ledger Architecture Guide:** Author architectural guide detailing ephemeral storage considerations across serverless container runtimes and detailing persistent volume synchronization for ledger durability.
-- [ ] **8.4 Turnkey Deployment Verification:** Verify Docker Compose local stack with volume persistence (`./data:/app/data`) and simulate deployment script execution.
+- [x] **8.1 Turnkey Compute Deployment Blueprint:** Author `deploy/veritas-claims-rag-mcp-deploy.sh` and `docker-compose.prod.yml` configured for Standard Enterprise Cloud (AWS / Azure / Kubernetes), hard-capping container memory at 2048MB (`mem_limit: 2048m`).
+- [x] **8.2 Serverless Container Blueprint:** Author serverless container deployment configuration and Dockerfile for zero-server, pay-per-request execution.
+- [x] **8.3 Ephemeral Ledger Architecture Guide:** Author architectural guide detailing ephemeral storage considerations across serverless container runtimes and detailing persistent volume synchronization for ledger durability.
+- [x] **8.4 Turnkey Deployment Verification:** Verify Docker Compose local stack with volume persistence (`./data:/app/data`) and simulate deployment script execution.
 
 ---
 
@@ -226,26 +226,26 @@ Every phase in this blueprint must satisfy the following **Definition of Done (D
 *Goal: Establish comprehensive post-deployment monitoring, alerting thresholds, and runbooks across the Four Golden Signals and AI governance.*
 *(Batching Guidance: Observability manual, telemetry, and alerting tasks 11.1–11.5 may be executed as a single cohesive batch followed by one link/schema verification pass).*
 
-- [ ] **11.1 Author Monitoring & Observability Manual:** Create `docs/MONITORING_AND_OBSERVABILITY.md` detailing operational monitoring standards.
-- [ ] **11.2 Infrastructure & Container Health Monitoring:**
+- [x] **11.1 Author Monitoring & Observability Manual:** Create `docs/MONITORING_AND_OBSERVABILITY.md` detailing operational monitoring standards.
+- [x] **11.2 Infrastructure & Container Health Monitoring:**
   - Define CPU utilization thresholds ($> 80\%$ warning, $> 95\%$ critical).
   - Define memory ceiling monitor hard-capped at 2048MB (OOM watch trigger at 1750MB / $88\%$; drop active reasoning round).
   - Define SQLite WAL file size monitoring (trigger checkpointing alert when `veritas_ledger.db-wal > 50\text{ MB}`).
   - Define `audit_logs/` JSONL directory disk monitoring (trigger retention prune alert when `audit_logs/ > 500\text{ MB}` or file age $> 30\text{ days}$).
   - Monitor container restart loops and Docker health status via `/health` and `/ready` probes.
-- [ ] **11.3 API & MCP Transport Telemetry:**
+- [x] **11.3 API & MCP Transport Telemetry:**
   - Track request throughput (requests/sec) and p50, p95, p99 latency targets ($< 500\text{ ms}$ for heuristics, $< 3500\text{ ms}$ for Gemini reasoning).
   - Track HTTP 4xx/5xx error rates with a strict error budget ($< 0.1\%$).
   - Track HTTP 413 Payload Too Large violations (> 10MB breach detection).
   - Monitor HTTP 401 authentication failure spikes ($> 5$ failures/minute) to detect brute-force attacks.
   - Track active concurrent Server-Sent Events (SSE) connections.
-- [ ] **11.4 AI & Model Governance Telemetry:**
+- [x] **11.4 AI & Model Governance Telemetry:**
   - Track Gemini 3.8 Flash token consumption: prompt tokens, output tokens (capped at 8192 tokens/request), and `thinkingBudget` utilization.
   - Track `responseSchema` validation failure rate (alert if $> 0.5\%$).
   - Track Gemini HTTP 429/503 rate-limit events and retry backoff delays.
   - Monitor fallback cascade frequency: Primary Gemini $\to$ Secondary OpenRouter $\to$ Tertiary Deterministic Heuristics. Alert if fallback rate $> 2.0\%$.
   - Track high-risk action quarantine frequency (`quarantined=True` rate) and `CatalogNotFoundError` occurrences.
-- [ ] **11.5 Security & Audit Integrity Telemetry:**
+- [x] **11.5 Security & Audit Integrity Telemetry:**
   - Monitor HMAC-SHA256 signature verification failures (alert immediately on any failure as a potential tampering incident).
   - Track prompt-injection sanitization triggers and suspicious tag occurrences.
   - Configure alert routing to AWS CloudWatch Alarms, OpenTelemetry OTLP collectors, and Slack/PagerDuty webhooks.
