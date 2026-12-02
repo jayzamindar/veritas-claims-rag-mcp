@@ -10,11 +10,11 @@
 
 - **Claims Adjusters:** Automatically validates routine claims (`<= $2,500`) with verbatim policy clause citations and deterministic deductible/co-insurance math in `< 500ms`.
 - **SIU Fraud Auditors:** Flags suspicious claims (`anomaly_indicator_count >= 2`, duplicate claim hash within `30` days, or filing within `14` days of policy inception) for SIU review.
-- **Enterprise Gateways:** Exposes `ingest_policy_document`, `adjudicate_claim`, and `get_claims_audit_summary` over `stdio` JSON-RPC 2.0 and authenticated FastAPI `/v1/sse`, sealing every decision with canonical HMAC-SHA256.
+- **Enterprise Gateways:** Exposes `ingest_policy_document`, `adjudicate_claim`, `get_claims_audit_summary`, and `search_policy_corpus` over `stdio` JSON-RPC 2.0 and authenticated FastAPI `/v1/sse`, sealing every decision with canonical HMAC-SHA256.
 
 ---
 
-## 1a. System Context Diagram
+## 0a. System Context Diagram (Diagram 0)
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 
 ---
 
-## 1f. Architecture & Agent Execution Graph Walkthrough (Color-Coded 4-Tier HITL Governance)
+## 1f. Architecture & Agent Execution Graph Walkthrough (Diagram 1 — Color-Coded 4-Tier HITL Governance)
 
 Every claim adjudication passes through the `GuardrailEngine` 4-tier Traffic-Light risk matrix (`1–5` scale) before HMAC-SHA256 sealing:
 
@@ -72,7 +72,7 @@ flowchart TD
 
 ---
 
-## 2. Key Architectural Highlights & Guardrail Defense Matrix
+## 2a. AI Failure Modes & Guardrail Defense Matrix
 
 | Threat / Failure Mode | Deterministic Defense |
 |---|---|
@@ -83,19 +83,28 @@ flowchart TD
 
 ---
 
-## 3. Tech Stack & Rationale (Target Phase 1+ Inventory)
+## 3a. Runtime Stack (Verified Against `pyproject.toml` & `src/`)
 
-*Note: Phase 0 establishes architecture and specifications; package dependencies are installed in Phase 1 (`pyproject.toml`).*
-
-- **Validation & Config:** `pydantic` v2 (`extra="forbid", frozen=True`), `pydantic-settings` — strict zero-hallucination data contracts.
+- **Validation & Config:** `pydantic` v2 (`extra="forbid", frozen=True`), `pydantic-settings`, `python-dotenv` — strict zero-hallucination data contracts and fail-closed production secrets.
 - **Hybrid RAG:** SQLite FTS5 (BM25) + `numpy` dense cosine similarity + `pypdf` — ~50MB RAM footprint, avoiding PyTorch/Chroma OOM risk under the `2048MB` ceiling.
-- **Transport & CLI:** `fastapi`, `uvicorn`, `starlette`, `click`, `httpx` — async non-blocking `/v1/sse` + `stdio` JSON-RPC 2.0 + CLI.
-- **Persistence & Locking:** `sqlite3` (WAL mode) + `filelock` — zero external SaaS DB dependencies.
-- **Observability & Quality:** `opentelemetry-api`, `opentelemetry-sdk`, `ruff`, `mypy`, `pytest`, `pytest-asyncio`, `pytest-cov`, `pytest-timeout`.
+- **Transport & CLI:** `fastapi`, `uvicorn[standard]`, `click`, `httpx` — async non-blocking `/v1/sse` + `stdio` JSON-RPC 2.0 + CLI.
+- **Persistence & Locking:** `sqlite3` (WAL mode) + `filelock` — zero external SaaS DB dependencies, per-operation write locks with MVCC reads.
+- **Observability:** `opentelemetry-api`, `opentelemetry-sdk` — structured spans (`trace_span` / `async_trace_span`) and JSON audit logging.
+
+## 3b. Production Engineering Toolchain
+
+- **Lint, Type & Test Gates:** `ruff`, `mypy` (strict), `pytest`, `pytest-asyncio`, `pytest-cov` (`>= 90%` coverage gate), `pytest-timeout` (`15s` thread timeout).
 
 ---
 
-## 4. Repository Structure & Specifications Hub
+## 4a. Annotated Repository Structure
+
+- `src/veritas_claims_rag_mcp/` — Core package (`models/`, `rag/`, `guardrails/`, `heuristics/`, `reasoner/`, `ledger/`, `mcp/`, `config.py`, `observability.py`, `cli.py`).
+- `config/policy_mappings.json` & `prompts/modules/` — Deterministic policy catalog and PromptOps templates.
+- `evals/golden_cases.json` & `tests/` — Deterministic golden evaluation cases and regression test suites.
+- `deploy/` & `Dockerfile*` — Non-root `sentinel` (`UID 10001`) container images, compose files, and Knative/Cloud Run manifest.
+
+## 4b. Core Specifications & Governance Hub
 
 ### Core Specifications (`docs/`)
 - [Business Brief](docs/BUSINESS_BRIEF.md) — Approved domain requirements, `ActionType` Enum, and thresholds.
@@ -103,6 +112,10 @@ flowchart TD
 - [Product Requirements Document (PRD)](docs/PRD.md) — KPIs, FS-1 to FS-8, and v1 scope boundaries.
 - [Technical Requirements Document (TRD)](docs/TRD.md) — Exact Pydantic v2 contracts, payout math, HMAC formulas, and MCP specs.
 - [System Architecture](docs/ARCHITECTURE.md) — Sequential Mermaid C4, HITL governance, and SQLite MVCC diagrams.
+- [Manual Testing Guide](docs/MANUAL_TESTING_GUIDE.md) — Copy-pasteable Windows PowerShell & POSIX Bash live demo and boundary probe runbook.
+- [Ephemeral Ledger Architecture](docs/EPHEMERAL_LEDGER_ARCHITECTURE.md) — Serverless ephemeral storage, SQLite WAL & persistent volume sync guide.
+- [Monitoring & Observability](docs/MONITORING_AND_OBSERVABILITY.md) — Four Golden Signals, OpenTelemetry spans/metrics, and runbooks.
+- [Cloud Deployment Guide](docs/Cloud_Deployment_Guide.md) — Standard Enterprise Cloud deployment, OIDC CI/CD, and rollback runbook.
 
 ### Governance, Audits & Logs
 - [GEMINI.md](GEMINI.md) — Universal Enterprise Master Handbook & Veritas Claims domain invariants.
@@ -110,6 +123,7 @@ flowchart TD
 - [Project Map](PROJECT_MAP.md) — Compact repository file-to-symbol index.
 - [Architect Cheatsheet](CHEATSHEET.md) — Executive hook, module table, and 12 interview Q&As.
 - [Baseline Audit Report](Blueprint_Repo_Baseline_AuditReport.md) — 10-dimension repository baseline grades.
+- [Production Readiness Report](Blueprint_Production_Readiness_Report.md) — 8-pillar SRE production sign-off (`100 / 100 PASS`).
 - [Audit & Remediation Ledger](AUDIT_REMEDIATION_LOG.md) — Chronological changes & Build Token/Cost FinOps Ledger.
 - [Debug & Loophole Log](Blueprint_Debug_Log.md) — Forensic edge-case and incident registry.
 - [Modular Prompt Registry](modular_prompt.md) — Centralized PromptOps catalog.

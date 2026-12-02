@@ -13,9 +13,9 @@ class PolicyMetadata(BaseModel):
     policy_id: str = Field(min_length=1)
     policy_type: str = Field(min_length=1)
     policy_active: bool
-    coverage_limit_usd: float = Field(ge=0.0)
-    deductible_usd: float = Field(ge=0.0)
-    coinsurance_pct: float = Field(default=1.0, gt=0.0, le=1.0)
+    coverage_limit_usd: float = Field(ge=0.0, allow_inf_nan=False)
+    deductible_usd: float = Field(ge=0.0, allow_inf_nan=False)
+    coinsurance_pct: float = Field(default=1.0, gt=0.0, le=1.0, allow_inf_nan=False)
     days_since_policy_inception: int = Field(default=365, ge=0)
     exclusions: tuple[str, ...] = ()
 
@@ -28,7 +28,7 @@ class ClauseCitation(BaseModel):
     clause_id: str = Field(min_length=1)
     section: str = Field(min_length=1)
     verbatim_text: str = Field(min_length=1)
-    confidence: float = Field(ge=0.0, le=1.0)
+    confidence: float = Field(ge=0.0, le=1.0, allow_inf_nan=False)
 
 
 class ClaimEvidence(BaseModel):
@@ -50,7 +50,7 @@ class ClaimIntake(BaseModel):
 
     claim_id: str = Field(min_length=1)
     policy: PolicyMetadata
-    claimed_amount_usd: float = Field(ge=0.0)
+    claimed_amount_usd: float = Field(ge=0.0, allow_inf_nan=False)
     incident_description: str = Field(min_length=1)
     missing_docs: bool = False
     missing_doc_types: tuple[str, ...] = ()

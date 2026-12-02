@@ -93,13 +93,18 @@ def compile_adjudication_prompt(
 def _resolve_node(
     node: dict[str, Any],
     defs: dict[str, Any],
+    visited: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """Recursively inline $defs/$ref, collapse anyOf nullables, and strip disallowed keys."""
     if "$ref" in node:
         ref_path = str(node["$ref"])
         ref_name = ref_path.rsplit("/", 1)[-1]
+        if ref_name in visited:
+            return {"type": "object"}
         resolved = copy.deepcopy(defs.get(ref_name, {}))
-        return _resolve_node(resolved, defs)
+        if isinstance(node.get("description"), str) and "description" not in resolved:
+            resolved["description"] = node["description"]
+        return _resolve_node(resolved, defs, visited | {ref_name})
 
     working = dict(node)
 
@@ -109,7 +114,7 @@ def _resolve_node(
         non_null = [v for v in variants if not (isinstance(v, dict) and v.get("type") == "null")]
         has_null = len(non_null) < len(variants)
         if non_null:
-            merged = _resolve_node(non_null[0], defs)
+            merged = _resolve_node(non_null[0], defs, visited)
             for key, val in merged.items():
                 working.setdefault(key, val)
         if has_null:
@@ -121,12 +126,12 @@ def _resolve_node(
             continue
         if key == "properties" and isinstance(value, dict):
             cleaned["properties"] = {
-                prop_name: _resolve_node(prop_schema, defs)
+                prop_name: _resolve_node(prop_schema, defs, visited)
                 for prop_name, prop_schema in value.items()
                 if prop_name != "execution_payload" and isinstance(prop_schema, dict)
             }
         elif key == "items" and isinstance(value, dict):
-            cleaned["items"] = _resolve_node(value, defs)
+            cleaned["items"] = _resolve_node(value, defs, visited)
         elif key == "required" and isinstance(value, list):
             cleaned["required"] = [r for r in value if r != "execution_payload"]
         else:

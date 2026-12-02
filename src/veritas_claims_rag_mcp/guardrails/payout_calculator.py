@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 from veritas_claims_rag_mcp.models.adjudication import PayoutCalculation
 
 
@@ -12,6 +14,11 @@ def calculate_payout(
     coinsurance_pct: float = 1.0,
 ) -> PayoutCalculation:
     """Compute deterministic net payout: max(0.0, (min(claimed, limit) - deductible) * coins)."""
+    if not all(
+        math.isfinite(val)
+        for val in (claimed_amount_usd, coverage_limit_usd, deductible_usd, coinsurance_pct)
+    ):
+        raise ValueError("All monetary and coinsurance inputs must be finite numbers.")
     if claimed_amount_usd < 0.0 or coverage_limit_usd < 0.0 or deductible_usd < 0.0:
         raise ValueError("Monetary amounts (claimed, limit, deductible) must be non-negative.")
     if not (0.0 < coinsurance_pct <= 1.0):

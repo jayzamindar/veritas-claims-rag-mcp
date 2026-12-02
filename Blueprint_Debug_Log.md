@@ -25,6 +25,7 @@ This document serves as the centralized, immutable incident and debugging ledger
 | Date/Phase | Module / File | Error / Symptom | Root Cause | Verified Fix & Regression Test |
 |---|---|---|---|---|
 | 2026-12-02 / Phase 0.0 (Project Initialized) | `GEMINI.md`, `Enterprise_Blueprint.md` | Initialized project governance suite from universal template for `veritas-claims-rag-mcp`. | Fresh project initialization via `init_project.py`. | Master constitutional invariants and 12-phase roadmap seeded; ready for Phase 0.1 Forensic Audit. |
+| 2026-12-02 / Phase 12 (CI Gate) | `pyproject.toml`, `uv.lock` | GitHub Actions `Veritas Claims CI` failed `pip-audit` on commit `4ae584c` (run `46839503708`): 118 known vulnerabilities in `filelock 3.32.7`, `pypdf 5.9.0`, and `pytest 8.4.2`. | Upper-bound pins in `pyproject.toml` (`filelock<4.0.0`, `pypdf<6.0.0`, `pytest<9.0.0`, `pytest-asyncio<1.0.0`) locked vulnerable major versions in `uv.lock`. | Upgraded constraints to `filelock>=4.2.1,<5.0.0`, `pypdf>=6.21.4,<7.0.0`, `pytest>=9.0.3,<10.0.0`, and `pytest-asyncio>=1.0.0,<2.0.0`; regenerated `uv.lock` (`filelock==4.3.2`, `pypdf==6.21.4`, `pytest==9.2.0`, `pytest-asyncio==1.5.0`) and verified `pip-audit` + full `ruff`/`mypy`/`pytest` gate. |
 
 ---
 

@@ -20,7 +20,7 @@
 - `docs/EPHEMERAL_LEDGER_ARCHITECTURE.md` — Serverless ephemeral storage, SQLite WAL & persistent volume sync guide
 - `docs/MONITORING_AND_OBSERVABILITY.md` — Four Golden Signals, OpenTelemetry spans/metrics, AI/security thresholds & runbooks
 
-## Source & Tests (Implementation Phase 8 Complete)
+## Source & Tests (Release `v1.0.0` / Phase 12 Complete)
 - `pyproject.toml` — PEP 517/621 packaging, `pytest-timeout`, warning filters, `ruff`, `mypy`, CLI script
 - `.env.example` / `uv.lock` — Clean env template & deterministic lockfile
 - `.github/workflows/ci.yml` — Matrix CI (Py 3.13 blocking + 3.14 non-blocking), `ruff`, `mypy`, `pytest >= 90%`, `pip-audit`, PEP 639 license gate, scoped secret scan
@@ -40,4 +40,4 @@
 - `src/veritas_claims_rag_mcp/ledger/` — `metrics.py` (`InMemoryClaimsLedger`), `rotator.py` (`audit-YYYY-MM-DD.jsonl` 50MB/30d/500MB), `store.py` (SQLite WAL, per-op `FileLock`, MVCC reads, `user_version=2`, checkpoints, HMAC-SHA256)
 - `src/veritas_claims_rag_mcp/mcp/` — `server_stdio.py` (UTF-8 framing, `tools/*`, `prompts/*`, `resources/*`), `server_sse.py` (ASGI 10MB guard, auth, `uvicorn.access` filter, WAL drain)
 - `evals/golden_cases.json` — Veritas Claims deterministic golden evaluation dataset (`EVAL-001`–`EVAL-005`)
-- `tests/` — `test_phase1_foundation.py`, `test_phase2_*.py`, `test_reasoner.py`, `test_phase4_guardrails_rag.py`, `test_mcp.py`, `test_observability_ledger.py`, `test_phase7_verification.py`, `test_golden_evals.py`, `test_phase8_deployment.py` (60 tests, 0 warnings, 93.39% cov)
+- `tests/` — `test_phase1_foundation.py`, `test_phase2_*.py`, `test_reasoner.py`, `test_phase4_guardrails_rag.py`, `test_mcp.py`, `test_observability_ledger.py`, `test_phase7_verification.py`, `test_golden_evals.py`, `test_phase8_deployment.py`, `test_phase12_adversarial.py` (80 tests, 0 warnings, 93.57% cov)

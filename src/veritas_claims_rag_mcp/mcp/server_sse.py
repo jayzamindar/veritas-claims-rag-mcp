@@ -17,6 +17,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
+from filelock import FileLock
 from starlette.responses import StreamingResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -65,7 +66,10 @@ class MaxBodySizeMiddleware:
         content_length_raw = headers.get(b"content-length")
         if content_length_raw is not None:
             try:
-                if int(content_length_raw.decode("ascii")) > self._max_body_bytes:
+                content_length = int(content_length_raw.decode("ascii"))
+                if content_length < 0:
+                    raise ValueError("negative content-length")
+                if content_length > self._max_body_bytes:
                     resp = JSONResponse(
                         status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                         content={"detail": "Payload exceeds 10MB ceiling."},
@@ -133,17 +137,19 @@ def _verify_auth(request: Request, settings: Settings) -> None:
 
 
 def wal_checkpoint_truncate(db_path: Path | str) -> bool:
-    """Execute PRAGMA wal_checkpoint(TRUNCATE) if the SQLite database exists."""
+    """Execute PRAGMA wal_checkpoint(TRUNCATE) under FileLock if the SQLite database exists."""
     target = Path(db_path)
     if str(target) == ":memory:" or not target.exists():
         return False
-    conn = sqlite3.connect(str(target), timeout=5.0)
-    try:
-        conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
-        conn.commit()
-        return True
-    finally:
-        conn.close()
+    lock = FileLock(f"{target}.lock", timeout=5.0)
+    with lock:
+        conn = sqlite3.connect(str(target), timeout=5.0)
+        try:
+            conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+            conn.commit()
+            return True
+        finally:
+            conn.close()
 
 
 def _probe_db_health(db_path: Path | str) -> str:

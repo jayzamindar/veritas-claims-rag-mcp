@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import unicodedata
 
 from veritas_claims_rag_mcp.models.claims import ClaimIntake
+
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
 def normalize_nfkc(value: str) -> str:
@@ -39,9 +42,11 @@ def evaluate_exclusion_ambiguity(
             f"(citation_confidence={citation_confidence:.2f} < 0.70)"
         )
     if exact is None:
-        desc_tokens = set(description_norm.split())
+        desc_tokens = set(_TOKEN_RE.findall(description_norm))
         for exclusion in claim.policy.exclusions:
-            excl_tokens = [tok for tok in normalize_nfkc(exclusion).split() if len(tok) >= 4]
+            excl_tokens = [
+                tok for tok in _TOKEN_RE.findall(normalize_nfkc(exclusion)) if len(tok) >= 4
+            ]
             if len(excl_tokens) >= 2:
                 matched = sum(1 for tok in excl_tokens if tok in desc_tokens)
                 if 0 < matched <= len(excl_tokens) and (matched / len(excl_tokens)) >= 0.5:

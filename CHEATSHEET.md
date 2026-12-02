@@ -45,3 +45,10 @@
 10. **How do you prevent API key leaks in logs?** `SensitiveQueryParamFilter` masks `?apiKey=...` to `?apiKey=***` on `uvicorn.access`, and `PIIRedactor` masks SSN/DL/routing/DOB before logging.
 11. **What if `config/policy_mappings.json` is missing?** Raises `CatalogNotFoundError` and routes to Tertiary Deterministic Rules—never silently defaulting to `$0.0` payout.
 12. **How do you bound LLM cost and session runaway?** `MAX_SESSION_TOKEN_BUDGET=500_000` and `DAILY_API_COST_LIMIT_USD=10.00` trip a circuit breaker that fails over to `$0.00` offline rules.
+
+---
+
+## 5. Final Build Token & Cost Summary (`v1.0.0`)
+
+- **Initial Estimate:** `1,755,000` Input / `248,000` Output tokens (`$1.15` USD at `$0.30 / $2.50` per 1M).
+- **Final Cumulative Actual:** `631,900` Input / `124,000` Output tokens (`$0.49` USD — `57.4%` under budget).
