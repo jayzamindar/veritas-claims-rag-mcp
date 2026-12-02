@@ -1,43 +1,36 @@
-# Project Map — Universal Enterprise AI Agent Blueprint
+# Project Map (`PROJECT_MAP.md`)
 
-> Compact repository index for targeted reads (< 60 lines).
-> Runtime: Python 3.13+ | Architecture: Clean Modular Hexagonal
+> Compact (< 60-line) repository index for targeted line-range reads.
 
-## Master Governance Documents
-- `GEMINI.md` - Master constitution, security invariants, operational rules, and Phase-Batched protocol.
-- `Enterprise_Blueprint.md` - 12-phase master engineering plan, Definition of Done, and active checklist.
-- `Blueprint_Debug_Log.md` - Incident debugging ledger and forensic loophole registry (`GEM-LH-*`, `EBP-LH-*`).
-- `AUDIT_REMEDIATION_LOG.md` - Standardized chronological ledger of feature additions and security remediations.
-- `README.md` - Root navigation hub, architecture overview, token matrix, and operational quick-start.
-- `README_TEMPLATE.md` - Standardized target project README template with sequential `0., 1., 2...` Mermaid diagrams.
-- `CHEATSHEET_TEMPLATE.md` - Parameter-driven executive/interview study guide template (45s hook, trade-offs, 12 Q&As).
-- `CLAUDE.md` - Model-agnostic entrypoint pointer for Claude, Qwen, DeepSeek, and Cline agents.
-- `.cursorrules` - Model-agnostic governance ruleset for Cursor IDE agents.
-- `PROJECT_MAP.md` - Compact repository symbol and component index for targeted agent reads.
-- `modular_prompt.md` - 6-section operator prompt registry (Refiner, Autopilot, `AUDIT ONLY`, `CR-GUARD`, Runtime, Red-Team).
-- `QUICKSTART_INSTRUCTIONS.md` - 1-command onboarding runbook & Daily Operator Trigger Matrix.
-- `INTERVIEW.md` - Live screen-share interview playbook (90s hook, plain-English table, 3 role pivots, 8 Q&As).
-- `bootstrap.ps1` & `bootstrap.sh` - Cross-platform 1-command `.venv`, pre-commit, `init_project.py` (`--retrofit`), and VS Code wrappers.
-- `.pre-commit-config.yaml` - Local pre-commit hooks (`ruff`, `mypy`, secret-hygiene, UTF-8 checks).
-- `evals/golden_cases.json` - 5-case domain-adaptable deterministic evaluation dataset (`EVAL-001`–`EVAL-005`).
-- `Forensics.md` - On-demand read-only audit report generated only during `AUDIT ONLY` runs.
-- `init_project.py` - Zero-dependency bootstrapper (`--retrofit`, `--domain-brief`, `--scaffold-dirs`, `--git-init`).
+## Governance & Specifications
+- `GEMINI.md` — Master Handbook, `[PROJECT_CONFIGURATION]`, Veritas Claims invariants
+- `Enterprise_Blueprint.md` — 12-phase engineering roadmap & checklist
+- `README.md` — Navigation hub, 4-tier HITL graph, stack inventory
+- `CHEATSHEET.md` — Executive hook, module table, 12 interview Q&As
+- `modular_prompt.md` — Centralized PromptOps registry
+- `AUDIT_REMEDIATION_LOG.md` — Feature/remediation ledger & Build Token/Cost FinOps Ledger
+- `Blueprint_Debug_Log.md` — Forensic edge-case & incident registry
+- `Blueprint_Repo_Baseline_AuditReport.md` — 10-dimension baseline audit
+- `docs/BUSINESS_BRIEF.md` — Approved Veritas Claims business brief
+- `docs/URD.md` — User personas & workflows
+- `docs/PRD.md` — Product KPIs, FS-1 to FS-8, v1 scope
+- `docs/TRD.md` — Pydantic v2 contracts, payout math, HMAC, MCP specs
+- `docs/ARCHITECTURE.md` — C4, HITL governance, SQLite MVCC Mermaid diagrams
 
-## Scaffold Target Layout (`src/{{PACKAGE_NAME}}/`)
-- `config.py` - Pydantic settings, model identifiers, memory/token thresholds, secrets.
-- `models/` - Pydantic v2 data contracts, ActionType Enum, telemetry, plans.
-- `guardrails/` - Safety scoring, quarantine patterns, deterministic IAM/rollback synthesis.
-- `heuristics/` - Offline deterministic rule engines, pricing catalog lookups.
-- `reasoner/` - Gemini client (thinkingBudget, responseSchema), OpenRouter fallback.
-- `ledger/` - SQLite WAL persistent audit store with per-operation FileLock.
-- `mcp/` - Dual-transport MCP server (stdio JSON-RPC & Starlette SSE).
-- `observability.py` - OpenTelemetry spans, metrics, and structured logging.
-- `cli.py` - Click console entrypoint commands (`{{PROJECT_ID}}`).
-
-## Test Suite Layout (`tests/`)
-- `test_schemas.py` - Contract validation, ActionType enum allowlist tests.
-- `test_heuristics.py` - Heuristic rule coverage, catalog fallback verification.
-- `test_reasoner.py` - LLM reasoning, responseSchema sanitization, cascade tests.
-- `test_mcp.py` - stdio and SSE transport protocols, 10MB limits, auth verification.
-- `test_ledger.py` - SQLite WAL concurrency, MVCC read-bypass, migration tests.
-- `test_phase9_hardening.py` - Cryptographic HMAC, anti-replay, Unicode normalization.
+## Source & Tests (Implementation Phase 6 Complete)
+- `pyproject.toml` — PEP 517/621 packaging, `pytest-timeout`, warning filters, `ruff`, `mypy`, CLI script
+- `.env.example` / `uv.lock` — Clean env template & deterministic lockfile
+- `config/policy_mappings.json` — Deterministic policy catalog (`auto`, `homeowners`, `renters`, `commercial_property`)
+- `prompts/modules/` — Runtime PromptOps modules (`system_core`, `fallback_parser`, `claims_intake`, `coverage_exclusion_rag`, `siu_fraud_triage`, `guardrails_payout`)
+- `src/veritas_claims_rag_mcp/__init__.py` — Package root & compatibility shims
+- `src/veritas_claims_rag_mcp/config.py` — `pydantic-settings` fail-closed prod secrets, log retention & WAL ceilings
+- `src/veritas_claims_rag_mcp/cli.py` — Click CLI (`adjudicate`, `ingest`, `run-mcp`, `--dry-run`)
+- `src/veritas_claims_rag_mcp/observability.py` — OpenTelemetry `ObservabilityManager`, `trace_span`/`async_trace_span`, clean `.shutdown()`
+- `src/veritas_claims_rag_mcp/models/` — `enums.py`, `claims.py`, `adjudication.py`, `audit.py`
+- `src/veritas_claims_rag_mcp/rag/` — `pii_redactor.py`, `ingestor.py`, `retriever.py` (FTS5+numpy NFKC)
+- `src/veritas_claims_rag_mcp/guardrails/` — `catalog.py`, `payout_calculator.py`, `risk_scorer.py`, `rollback.py`, `quarantine.py`
+- `src/veritas_claims_rag_mcp/heuristics/` — `coverage_rules.py`, `exclusion_rules.py` (NFKC), `fraud_rules.py`, `engine.py`
+- `src/veritas_claims_rag_mcp/reasoner/` — `prompt_compiler.py`, `client.py`, `openrouter.py`, `resilience.py`
+- `src/veritas_claims_rag_mcp/ledger/` — `metrics.py` (`InMemoryClaimsLedger`), `rotator.py` (`audit-YYYY-MM-DD.jsonl` 50MB/30d/500MB), `store.py` (SQLite WAL, per-op `FileLock`, MVCC reads, `user_version=2`, checkpoints, HMAC-SHA256)
+- `src/veritas_claims_rag_mcp/mcp/` — `server_stdio.py` (UTF-8 framing, `tools/*`, `prompts/*`, `resources/*`), `server_sse.py` (ASGI 10MB guard, auth, `uvicorn.access` filter, WAL drain)
+- `tests/` — `test_phase1_foundation.py`, `test_phase2_*.py`, `test_reasoner.py`, `test_phase4_guardrails_rag.py`, `test_mcp.py`, `test_observability_ledger.py` (43 tests, 0 warnings, 90.64% cov)

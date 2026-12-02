@@ -1,320 +1,115 @@
-# 🏛️ Universal Enterprise AI Agent Blueprint & Governance Framework
+# Veritas Claims RAG & MCP Adjudication Engine (`veritas-claims-rag-mcp`)
 
-<p align="center">
-  <a href="#1-overview--architecture-of-the-governance-suite"><strong>Architecture</strong></a> •
-  <a href="#2-universal-placeholder-token-specification"><strong>Token Matrix</strong></a> •
-  <a href="#3-quick-start-automated-bootstrapper-init_projectpy"><strong>Quick Start</strong></a> •
-  <a href="#4-the-first-5-minutes-after-cloning-quick-start-guide"><strong>First 5 Minutes</strong></a> •
-  <a href="#5-post-bootstrap-domain-customization-protocol"><strong>Domain Customization</strong></a> •
-  <a href="#6-verification--integrity-checklist"><strong>Integrity Checklist</strong></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.13+" />
-  <img src="https://img.shields.io/badge/Architecture-Hexagonal%20Clean-orange?style=for-the-badge" alt="Hexagonal Architecture" />
-  <img src="https://img.shields.io/badge/Pydantic-v2.0+-E92063?style=for-the-badge&logo=pydantic&logoColor=white" alt="Pydantic v2" />
-  <img src="https://img.shields.io/badge/Protocol-MCP%20Dual--Transport-blueviolet?style=for-the-badge" alt="MCP Dual-Transport" />
-  <img src="https://img.shields.io/badge/Security-Cryptographic%20HMAC-success?style=for-the-badge" alt="Cryptographic HMAC" />
-  <img src="https://img.shields.io/badge/Governance-v1.4.0%20Enterprise-blue?style=for-the-badge" alt="v1.4.0 Enterprise Standard" />
-  <img src="https://img.shields.io/badge/Coverage-≥90%25-brightgreen?style=for-the-badge" alt="Coverage ≥90%" />
-</p>
-
-> **Universal Template Standard:** Tier-1 Enterprise Autonomous Agent Governance Framework.  
-> **Status:** Turnkey Standalone Template Repository with `{{...}}` Universal Parameter Tokens.  
-> **Runtime:** Python 3.13+ Standard Library (Zero External Dependencies for Bootstrapping).  
-> **Forensic Memory:** 66 Battle-Tested Historical Loophole Defenses (`GEM-LH-001`–`032` & `EBP-LH-001`–`034`).
+> **Enterprise Claims Adjudication with Hybrid RAG, Deterministic Payout Guardrails, 4-Tier HITL Governance & Dual-Transport MCP**
 
 ---
 
-## 1. Overview & Architecture of the Governance Suite
+## 0. Plain-English Overview & Real-World Use Cases
 
-The **Universal Enterprise AI Agent Blueprint** solves the defining dilemma of autonomous software engineering: **how to maintain institutional-grade code quality, deterministic security invariants, and complete operational transparency across multi-turn autonomous coding agent sessions.**
+`veritas-claims-rag-mcp` helps insurance claims teams and enterprise gateways evaluate claims against policy documents without hallucinated payouts, missed exclusions, or leaked PII.
 
-Autonomous coding agents frequently suffer from context drift, hallucinated APIs, silent error suppression, premature checklist sign-offs, and architectural regression. To prevent these failure modes, this template establishes a battle-tested tripartite governance architecture across **7 synchronized core files**:
+- **Claims Adjusters:** Automatically validates routine claims (`<= $2,500`) with verbatim policy clause citations and deterministic deductible/co-insurance math in `< 500ms`.
+- **SIU Fraud Auditors:** Flags suspicious claims (`anomaly_indicator_count >= 2`, duplicate claim hash within `30` days, or filing within `14` days of policy inception) for SIU review.
+- **Enterprise Gateways:** Exposes `ingest_policy_document`, `adjudicate_claim`, and `get_claims_audit_summary` over `stdio` JSON-RPC 2.0 and authenticated FastAPI `/v1/sse`, sealing every decision with canonical HMAC-SHA256.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   SUPREME SOURCE OF TRUTH                                   │
-│                                                                                             │
-│   ┌─────────────────────────────────────────────────────────────────────────────────────┐   │
-│   │                                      GEMINI.md                                      │   │
-│   │                         (The Supreme Law & Security Invariants)                     │   │
-│   └──────────────────────────────────────────┬──────────────────────────────────────────┘   │
-│                                              │ Governs Invariants & Bounds                  │
-│                                              ▼                                              │
-│   ┌─────────────────────────────────────────────────────────────────────────────────────┐   │
-│   │                               Enterprise_Blueprint.md                               │   │
-│   │                         (The 12-Phase Master Engineering Roadmap)                   │   │
-│   └────────────────────┬─────────────────────────────────────────────────┬──────────────┘   │
-│                        │ Gates Delivery & Verification                   │ Maps Symbols     │
-│                        ▼                                                 ▼                  │
-│   ┌──────────────────────────────────────────┐      ┌───────────────────────────────────┐   │
-│   │          Blueprint_Debug_Log.md          │      │          PROJECT_MAP.md           │   │
-│   │   (Incidents & 66 Forensic Loopholes)    │      │  (Compact < 60-Line Target Index) │   │
-│   └────────────────────┬─────────────────────┘      └───────────────────────────────────┘   │
-│                        │ Tracks Feature & Remediation Milestones                            │
-│                        ▼                                                                    │
-│   ┌─────────────────────────────────────────────────────────────────────────────────────┐   │
-│   │                               AUDIT_REMEDIATION_LOG.md                              │   │
-│   │               (Chronological Feature Additions & Security Remediations)             │   │
-│   └─────────────────────────────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────────┘
-```
+---
 
-### Numbered Master Bootstrap & Build Workflow (0–5)
+## 1a. System Context Diagram
 
 ```mermaid
 flowchart LR
-    B0["0. Clone Template<br/>(enterprise-ai-agent-blueprint)"] --> B1["1. Run init_project.py<br/>(--deploy-target, --orchestrator, --domain-brief)"]
-    B1 --> B2["2. Upload URD.md / PRD.md<br/>or Fill docs/BUSINESS_BRIEF.md"]
-    B2 --> B3["3. Phase -1: Architect PLAN Mode<br/>(Gap Analysis, Clarifying Qs & Trade-Offs)"]
-    B3 -->|"User Approves Plan"| B4["4. Phase 0–12 Phased Build<br/>(TDD, 5-Part Handoffs & Verification)"]
-    B4 --> B5["5. Numbered README, CHEATSHEET.md<br/>& v1.0.0 Release"]
+    User["Adjuster / SIU / MCP Gateway"] -->|"stdio JSON-RPC or HTTPS /v1/sse (<=10MB)"| MCP["MCP Server (server_stdio / server_sse)"]
+    MCP -->|"NFKC + PII Masking"| RAG["Hybrid RAG (SQLite FTS5 + numpy cosine)"]
+    RAG -->|"Top Clauses (<4k tokens)"| AI["3-Tier Reasoner (Gemini -> OpenRouter -> Rules)"]
+    AI -->|"Proposed Decision"| Guard["GuardrailEngine (Enum, Math, Quarantine, HMAC)"]
+    Guard -->|"filelock Write"| DB["SQLite WAL + Daily JSONL"]
 ```
-
-### Master Governance & Entrypoint File Inventory
-
-1. **[`README.md`](README.md) (Central Hub & Template Specification):**
-   - Serves as the executive navigation root and operational manual for engineers and autonomous agents.
-   - Defines the universal `{{...}}` placeholder token matrix and provides turnkey CLI runbooks for cloning new projects.
-
-2. **[`README_TEMPLATE.md`](README_TEMPLATE.md) & [`CHEATSHEET_TEMPLATE.md`](CHEATSHEET_TEMPLATE.md) (Target Project README & Study Cheatsheet Blueprints):**
-   - `README_TEMPLATE.md` is cloned into new projects as the standardized target `README.md` template featuring sequential `0., 1., 2., 3...` Mermaid diagrams, pipeline tables, N-tier HITL semantic color-harmony walkthroughs, and quickstart guides.
-   - `CHEATSHEET_TEMPLATE.md` provides a parameter-driven executive/interview study guide out of the box (45-second screen-share hook, quick-recall module map, architectural trade-off defenses, 12 Principal AI Architect & Security Q&As, and Phase 12.5 FinOps cost summary).
-
-3. **[`CLAUDE.md`](CLAUDE.md) & [`.cursorrules`](.cursorrules) (Universal Model Entrypoint Pointers):**
-   - Model-agnostic governance entrypoints instructing Claude, Qwen, DeepSeek, Cline, and Cursor agents to enforce `GEMINI.md`, `Enterprise_Blueprint.md`, Phase -1 Architect PLAN Mode, operational modes (`Refine Prompt`, `AUDIT ONLY`, `CR-GUARD`), and the 5-Part Handoff Standard.
-
-4. **[`GEMINI.md`](GEMINI.md) (The Supreme Law / Non-Negotiable Invariants):**
-   - Acts as the unyielding system constitution for both human engineers and AI coding agents.
-   - Defines runtime constraints, type safety requirements (`typing`, Pydantic v2 `extra="forbid", frozen=True`), strict `ActionType` Enum permit matrices, deterministic execution overwriting (zero LLM command synthesis), full-payload HMAC-SHA256 signing with anti-replay TTLs ($\le 300\text{s}$ rejecting `current_time >= expires_at`), request idempotency deduplication (`idempotency_key`), dual-layer 10MB payload size defense, multi-tier resilience cascades (Gemini $\to$ OpenRouter $\to$ Deterministic Heuristics), dynamically instantiated per-operation SQLite WAL `filelock.FileLock` with MVCC read-bypass, startup schema versioning (`PRAGMA user_version`), graceful `SIGTERM`/`SIGINT` SSE stream drainage with WAL truncate checkpoints, Unicode NFKC normalization (`unicodedata.normalize("NFKC", val).strip().casefold()`), and OpenAPI 3.0 Protobuf sanitization.
-   - Enforces **Cohesive Phase-Batched Execution (3–5 tightly coupled tasks/turn)**, targeted line-range reads via `PROJECT_MAP.md`, **quiet `pytest -q --tb=short` verification**, **Anti-Test-Cheating & Verifiable Proof Invariant**, **Session Context Circuit Breaker & Fresh-Session Handoff Protocol**, and the **3-Strike Anti-Looping Circuit Breaker**.
-
-5. **[`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) (The Master Backlog & 12-Phase Execution Roadmap):**
-   - Serves as the living engineering roadmap and task checklist across Phases 0–12.
-   - Defines the strict architectural Definition of Done (DoD) for every milestone.
-   - Enforces cohesive phase-batched execution with mandatory local (`ruff`, `mypy`, `pytest >= 90%`) and CI/CD supply-chain verification gates (PEP 639 license audits, scoped secret scans, pinned lockfiles, live GitHub Actions proof) before any task checkbox (`[ ]`) can be marked complete (`[x]`).
-
-6. **[`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md) (Living Operational Ledger & Forensic Memory):**
-   - Centralizes real-time incident tracking across all build phases using a strict 5-step operational protocol (quarantine, forensic RCA, fix implementation, regression test, ledger recording).
-   - **Historical Loophole Registry:** Permanently preserves **66 battle-tested architectural loophole entries** (`GEM-LH-001` through `GEM-LH-032` and `EBP-LH-001` through `EBP-LH-034`) documenting edge cases so new projects never repeat identical design flaws.
-
-7. **[`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md) (Chronological Feature & Remediation Ledger):**
-   - Standardized, permanent chronological ledger of all proactive feature additions, architectural enhancements, Build Token & Cost FinOps Ledger (`Section 3`), and red-team security remediations across all versions and build phases.
-
-8. **[`PROJECT_MAP.md`](PROJECT_MAP.md) (Compact Repository Index):**
-   - Compact (< 60-line) architectural index mapping all repository paths to primary classes/functions.
-   - Enables targeted line-range reads and eliminates prompt context rot from re-reading whole repository trees.
-
-9. **[`modular_prompt.md`](modular_prompt.md) (6-Section Reusable Operator Prompt Registry):**
-   - Standardized copy-paste prompt templates for: (1) Human-to-Architect Prompt Refiner, (2) Guided Autopilot Progression, (3) Read-Only Forensic Audit (`AUDIT ONLY` $\to$ `Forensics.md`), (4) Mid-Build Change Request (`CR-GUARD`), (5) Runtime Application Prompts, and (6) Cross-Model Red-Team Reviews.
-
-10. **[`QUICKSTART_INSTRUCTIONS.md`](QUICKSTART_INSTRUCTIONS.md) (1-Command Operator Onboarding & Daily Triggers):**
-    - Concise operator manual for spinning up greenfield GitHub template repos or retrofitting existing brownfield repositories with `bootstrap.ps1` / `bootstrap.sh`, `.venv`, and VS Code.
-
-11. **[`bootstrap.ps1`](bootstrap.ps1) & [`bootstrap.sh`](bootstrap.sh) (Cross-Platform 1-Command Setup Wrappers):**
-    - Automated Windows PowerShell and POSIX Bash wrappers that create `.venv`, install `ruff`/`mypy`/`pytest`/`pytest-cov`/`pytest-timeout`/`pre-commit`, activate `.pre-commit-config.yaml` hooks, invoke `init_project.py` (including `--retrofit`), and launch VS Code.
-
-12. **[`.pre-commit-config.yaml`](.pre-commit-config.yaml) & [`evals/golden_cases.json`](evals/golden_cases.json) (Local Pre-Commit Gates & Golden Evaluation Dataset):**
-    - Enforces local `ruff`, `mypy`, secret-hygiene, and UTF-8 checks prior to commit, alongside a 5-case domain-adaptable deterministic evaluation dataset (`EVAL-001`–`EVAL-005`) verifying risk scoring, HITL escalation, and fail-closed quarantine.
-
-13. **[`init_project.py`](init_project.py) (The Zero-Dependency Project Bootstrapper):**
-    - Standalone Python 3.13+ standard library automation script.
-    - Automates cloning, input validation, atomic `{{...}}` token substitutions, checkbox re-initialization, non-destructive `--retrofit` brownfield onboarding, directory scaffolding, Git repository initialization, and post-run residual audits.
-
-14. **[`INTERVIEW.md`](INTERVIEW.md) (Live Screen-Share Interview Playbook):**
-    - Plain-English executive walkthrough for live technical interviews: 90-second 4-click screen-share hook, technical-to-business translation table, 3 role-specific portfolio pivot bridges, top 8 interview Q&As, and a 30-second pre-call checklist (automatically cleaned up in fresh child repos, which use [`CHEATSHEET.md`](CHEATSHEET_TEMPLATE.md)).
 
 ---
 
-## 2. Universal Placeholder Token Specification
+## 1b–1e. Core Capabilities & Security Invariants
 
-This template repository is 100% parameter-driven using universal double-brace `{{...}}` tokens. When initializing a new project via [`init_project.py`](init_project.py), every token is atomically replaced with project-specific values:
-
-| Placeholder Token | Description / Semantic Role | Example Value | Target Files Reconfigured |
-|---|---|---|---|
-| `{{PROJECT_ID}}` | Kebab-case unique project identifier and CLI console entrypoint command name | `demo-ai-platform`, `secops-sentinel` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md), [`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md), [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md), [`PROJECT_MAP.md`](PROJECT_MAP.md), [`README.md`](README.md) |
-| `{{PACKAGE_NAME}}` | PEP 8 snake_case Python package identifier and root import directory (`src/<pkg>/`) | `demo_ai_platform`, `secops_sentinel` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md), [`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md), [`PROJECT_MAP.md`](PROJECT_MAP.md), [`README.md`](README.md) |
-| `{{PROJECT_TITLE}}` | Human-readable title of the project | `Demo AI Platform`, `Secops Sentinel` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md), [`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md), [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md), [`PROJECT_MAP.md`](PROJECT_MAP.md), [`README.md`](README.md) |
-| `{{MCP_URI_PREFIX}}` | Scheme prefix for Model Context Protocol resource URIs (`<prefix>://...`) | `demo`, `secops` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{DB_PREFIX}}` | Prefix for the SQLite WAL persistence ledger (`<prefix>_ledger.db`) | `demo`, `secops` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{ENV_PREFIX}}` | Uppercase prefix for webhook, callback, and signing secret environment variables (`<PREFIX>_WEBHOOK_SECRET`) | `DEMO_AI_PLATFORM`, `SECOPS_SENTINEL` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{DEPLOY_TARGET_LABEL}}` | Human-readable cloud deployment compute target and instance/service profile | `AWS Free Tier (t3.micro / t4g.small)`, `Azure Free Tier (App Service F1 / Container Apps)`, `Standard Enterprise Cloud (AWS / Azure / Kubernetes)` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{MAX_MEMORY_MB}}` | Hard upper memory ceiling in megabytes (`512`, `1024`, `2048`) | `512`, `1024`, `2048` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{MEMORY_WATCH_MB}}` | Active reasoning RAM watchdog threshold in megabytes (`450`, `850`, `1750`) triggering fallback cascades | `450`, `850`, `1750` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{MAX_OUTPUT_TOKENS}}` | Hard output token cap for LLM responses (`4000` for Free Tier, `8192` for Standard Cloud) | `4000`, `8192` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{ORCHESTRATION_POLICY}}` | AI framework governance clause (`orchestrated` multi-agent/RAG/MCP vs. `rag-mcp` vs. `zero-bloat` direct SDK) | Governed universal framework allowance (LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, Google ADK, direct SDKs) or zero-bloat standard | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-| `{{CLOUD_DEPLOYMENT_GUIDE}}` | Target cloud deployment runbook filename (`AWS_Deployment_Guide.md`, `Azure_Deployment_Guide.md`, `Cloud_Deployment_Guide.md`) | `AWS_Deployment_Guide.md`, `Cloud_Deployment_Guide.md` | [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) |
-
-### Smart Build Token & Cost FinOps Ledger
-
-Every bootstrapped project initializes **Section 3: Build Token & Cost FinOps Ledger** inside [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md):
-- **Phase -1 Upfront Budget:** Before writing code, the agent confirms your active coding model(s) and per-1M input/output token pricing (`[User-Confirmed Rate]` or `[Estimated Planning Rate]`) and emits a phase-by-phase token/cost budget (`Phase -1` through `Phase 12`).
-- **Phase-by-Phase Tracking & Release Summary:** At the end of each phase (alongside the 5-Part Fresh-Session Handoff Block), the agent logs actual IDE/API token counts or deterministic `chars // 4` measurements (`[Est. chars//4]`), updates the **Cumulative Total**, and finalizes the *Initial Estimate vs. Final Cumulative* tally in **Phase 12.5** (`Blueprint_Production_Readiness_Report.md` and `CHEATSHEET.md`).
+- **1b. Bounded Policy Ingestion (`< 4,000` tokens/batch):** Parses UTF-8 Markdown/text and text-based PDFs (`pypdf`; OCR out of scope for v1).
+- **1c. PII Redaction & NFKC Normalization:** Masks SSN, driver's license, bank routing numbers, and DOB before LLM inference or logging; normalizes IDs via Unicode NFKC.
+- **1d. 3-Tier Resilience Cascade:** Primary Gemini (`GEMINI_MODEL_NAME`, default `gemini-3.8-flash-high`, `thinkingBudget=2048`, `maxOutputTokens=8192`) -> Secondary OpenRouter (`openrouter/qwen-2.5-coder-32b-instruct`) -> Tertiary Deterministic Policy Rules (`$0.00` offline).
+- **1e. Cryptographic Sealing & Anti-Replay:** Canonical JSON HMAC-SHA256 (`plan_digest`, `plan_signature`), `expires_at` (`TTL <= 300s`), and `plan_id` / `idempotency_key` deduplication.
 
 ---
 
-## 3. Quick-Start: Automated Bootstrapper (`init_project.py`)
+## 1f. Architecture & Agent Execution Graph Walkthrough (Color-Coded 4-Tier HITL Governance)
 
-A zero-dependency, production-grade Python 3.13+ standard library bootstrapper is built directly into [`init_project.py`](init_project.py) to automate the entire cloning and customization lifecycle.
+Every claim adjudication passes through the `GuardrailEngine` 4-tier Traffic-Light risk matrix (`1–5` scale) before HMAC-SHA256 sealing:
 
-> **100% Universal Project Applicability:** While `init_project.py` provides `--orchestrator` presets for `orchestrated`, `rag-mcp`, and `zero-bloat`, this master blueprint is **100% universal** and can bootstrap any Python/AI backend, microservice, data pipeline, or agentic system.
+```mermaid
+flowchart TD
+    Intake["Claim Intake + Policy Lookup"] --> Redact["PIIRedactor + NFKC Normalize"]
+    Redact --> Retrieve["SQLite FTS5 + numpy Hybrid RAG"]
+    Retrieve --> Reason["3-Tier Reasoner Cascade"]
+    Reason --> Eval{"GuardrailEngine Risk Gate (1-5)"}
+    Eval -->|"Risk 1: Payout <= $2500 & Cite >= 0.90"| Green["GREEN (#1b5e20): APPROVE_STANDARD_PAYOUT"]
+    Eval -->|"Risk 2: Missing Docs / Exclusion Match"| Yellow["YELLOW (#b26a00): REQUEST_SUPPORTING_DOCS / DENY_POLICY_EXCLUSION"]
+    Eval -->|"Risk 3-4: >$2500 / SIU Fraud Trigger"| Red["RED (#c62828): ESCALATE_ADJUSTER_REVIEW / REFER_SIU_FRAUD_INVESTIGATION"]
+    Eval -->|"Risk 5: Invalid Enum / Injection / Missing Rollback"| Quar["QUARANTINE (#4a0007): QUARANTINE_CLAIM"]
+    Green --> Seal["Deterministic Overwrite + HMAC-SHA256 Seal"]
+    Yellow --> Seal
+    Red --> Seal
+    Quar --> Seal
 
-### Option A: 1-Command GitHub Template + Local `.venv` + VS Code (Recommended)
-Create a new repository from this template, clone it, create `.venv`, install dev/governance tooling (`ruff`, `mypy`, `pytest`, `pre-commit`), run `init_project.py`, activate git hooks, and open VS Code in a single command:
-```powershell
-gh repo create jayzamindar/<new-repo> --template jayzamindar/enterprise-ai-agent-blueprint --private --clone; Set-Location <new-repo>; .\bootstrap.ps1 -ProjectId "<new-repo>"
-```
-*(For existing brownfield repositories, pass `-Retrofit` to `bootstrap.ps1` or `--retrofit` to `bootstrap.sh` / `init_project.py` to preserve existing `src/`, `tests/`, `pyproject.toml`, `README.md`, `CHEATSHEET.md`, `[x]` progress, and ledger history.)*
-
-> **Clean-Start Child Workspace Behavior:** On fresh spin-ups (without `--retrofit` / `-Retrofit`), `init_project.py` automatically promotes rendered `README_TEMPLATE.md` → `README.md` and `CHEATSHEET_TEMPLATE.md` → `CHEATSHEET.md`, and `bootstrap.ps1` / `bootstrap.sh` remove template-only installer scripts and playbooks (`init_project.py`, `bootstrap.*`, `QUICKSTART_INSTRUCTIONS.md`, `INTERVIEW.md`) once `.venv` is ready. In `--retrofit` / `-Retrofit` mode, existing `README.md`, `CHEATSHEET.md`, and `*_TEMPLATE.md` files are preserved.
-
-### Option B: Turnkey `init_project.py` Bootstrapping (Greenfield & Brownfield)
-Clone, reconfigure, scaffold starter directories, initialize Git repository, and verify zero residual strings in a single command:
-
-**Standard Enterprise Cloud (Universal Multi-Agent / RAG / MCP Orchestrated - Default):**
-```bash
-python init_project.py \
-  --project-id secops-sentinel \
-  --target-dir ../secops-sentinel \
-  --deploy-target standard-cloud \
-  --orchestrator orchestrated \
-  --mcp-prefix secops \
-  --port 8080 \
-  --primary-model gemini-3.8-flash-high \
-  --scaffold-dirs \
-  --git-init
+    classDef green fill:#1b5e20,color:#ffffff,stroke:#0d3b12;
+    classDef yellow fill:#b26a00,color:#ffffff,stroke:#7a4800;
+    classDef red fill:#c62828,color:#ffffff,stroke:#8e0000;
+    classDef quarantine fill:#4a0007,color:#ffffff,stroke:#260003;
+    class Green green;
+    class Yellow yellow;
+    class Red red;
+    class Quar quarantine;
 ```
 
-**Retrieval-Augmented Generation (RAG) + Model Context Protocol (MCP) Server:**
-```bash
-python init_project.py \
-  --project-id rag-mcp-demo \
-  --target-dir ../rag-mcp-demo \
-  --deploy-target standard-cloud \
-  --orchestrator rag-mcp \
-  --mcp-prefix demo \
-  --scaffold-dirs \
-  --git-init
-```
-
-**AWS Free Tier Compute (t3.micro / t4g.small, 512MB RAM, Zero-Bloat Direct SDK):**
-```bash
-python init_project.py \
-  --project-id finops-worker \
-  --target-dir ../finops-worker \
-  --deploy-target aws-free-tier \
-  --orchestrator zero-bloat \
-  --scaffold-dirs \
-  --git-init
-```
-
-### 2. Dry-Run Preview Mode
-Inspect all planned file copies, directory scaffolding, regex substitutions, and residual audits without writing anything to disk:
-```bash
-python init_project.py \
-  --dry-run \
-  --project-id secops-sentinel \
-  --target-dir ../secops-sentinel \
-  --scaffold-dirs \
-  --git-init
-```
-
-### 3. Interactive Guided Mode & Brownfield Retrofit
-Run the script with zero arguments to be prompted with smart, auto-derived defaults for every parameter, or use `--retrofit` on an existing repository:
-```bash
-python init_project.py
-python init_project.py --retrofit --project-id my-existing-service --target-dir .
-```
-
-### Complete CLI Flags Reference (`init_project.py`)
-
-| CLI Flag | Type / Choices | Default | Semantic Description |
-|---|---|---|---|
-| `--project-id` | `str` (kebab-case) | *Interactive prompt* | Unique project identifier (e.g. `secops-sentinel`) |
-| `--package-name` | `str` (snake_case) | Auto-derived | Python package identifier (`src/<pkg>/`) |
-| `--cli-entrypoint` | `str` (kebab-case) | Auto-derived | CLI console script entrypoint command |
-| `--mcp-prefix` | `str` (alphanumeric) | Auto-derived | MCP protocol scheme prefix (`<prefix>://...`) |
-| `--port` | `int` (1024–65535) | `8080` | Default HTTP / SSE gateway service port |
-| `--primary-model` | `str` | `gemini-3.8-flash-high` | Primary frontier LLM engine identifier |
-| `--deploy-target` | `standard-cloud`, `aws-free-tier`, `azure-free-tier` | `standard-cloud` | Cloud deployment compute profile & memory cap |
-| `--orchestrator` | `orchestrated`, `rag-mcp`, `zero-bloat` | `orchestrated` | AI framework standard (universal multi-agent/RAG/MCP frameworks vs. RAG-MCP vs. zero-bloat direct SDK) |
-| `--target-dir` | `path` | `.` | Destination root directory for cloned project |
-| `--dry-run` | Flag | `False` | Preview transformations without touching disk |
-| `--force` | Flag | `False` | Allow in-place modification of current repository |
-| `--retrofit` | Flag | `False` | Non-destructive brownfield retrofit mode preserving existing `src/`, `tests/`, `pyproject.toml`, `README.md`, `[x]` progress, and historical ledgers |
-| `--git-init` | Flag | `False` | Initialize Git repository on branch `main` with `.gitignore` and stage files |
-| `--scaffold-dirs` | Flag | `False` | Generate starter directory skeleton (`src/`, `tests/`, `docs/`, `prompts/`) |
-| `--domain-brief` | Flag | `False` | Scaffold starter `docs/BUSINESS_BRIEF.md` template for Phase -1 Architect PLAN Mode |
-
-### What `init_project.py` Automates:
-1. **Input Validation:** Enforces kebab-case project IDs (`^[a-z][a-z0-9-]*[a-z0-9]$`), PEP 8 package identifiers (`^[a-z][a-z0-9_]*$`), and valid port numbers (`1024`–`65535`).
-2. **Safe Isolated Cloning:** Copies [`GEMINI.md`](GEMINI.md), [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md), [`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md), [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md), [`README.md`](README.md), [`README_TEMPLATE.md`](README_TEMPLATE.md), [`CHEATSHEET_TEMPLATE.md`](CHEATSHEET_TEMPLATE.md), [`CLAUDE.md`](CLAUDE.md), [`.cursorrules`](.cursorrules), [`PROJECT_MAP.md`](PROJECT_MAP.md), [`modular_prompt.md`](modular_prompt.md), [`QUICKSTART_INSTRUCTIONS.md`](QUICKSTART_INSTRUCTIONS.md), [`bootstrap.ps1`](bootstrap.ps1), [`bootstrap.sh`](bootstrap.sh), [`.pre-commit-config.yaml`](.pre-commit-config.yaml), [`evals/golden_cases.json`](evals/golden_cases.json), and [`init_project.py`](init_project.py) into `--target-dir`, leaving the original template repository pristine (or requires explicit `--force` / `--retrofit` for in-place modifications).
-3. **Universal Placeholder Reconfiguration:** Replaces `{{PROJECT_ID}}`, `{{PACKAGE_NAME}}`, `{{PROJECT_TITLE}}`, `{{MCP_URI_PREFIX}}`, `{{DB_PREFIX}}`, `{{ENV_PREFIX}}`, `{{DEPLOY_TARGET_LABEL}}`, `{{MAX_MEMORY_MB}}`, `{{MEMORY_WATCH_MB}}`, `{{MAX_OUTPUT_TOKENS}}`, `{{ORCHESTRATION_POLICY}}`, and `{{CLOUD_DEPLOYMENT_GUIDE}}` across all files.
-4. **Task & Checkbox Reset:** Re-initializes all completed tasks (`- [x]`) in [`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) back to open status (`- [ ]`) (skipped in `--retrofit` mode to preserve brownfield progress).
-5. **State & Incident Ledger Reset:** Resets Section 2 of [`Blueprint_Debug_Log.md`](Blueprint_Debug_Log.md) to a single clean baseline initialization entry while **100% preserving Section 3 historical architectural loopholes** (`GEM-LH-001` through `GEM-LH-032` and `EBP-LH-001` through `EBP-LH-034`), and resets Section 2 of [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md) to a clean baseline initialization entry (preserved in `--retrofit` mode).
-6. **Starter Skeleton Scaffolding (`--scaffold-dirs`):** Generates package and test skeletons (`src/<package>/__init__.py`, `tests/__init__.py`, `docs/`, `prompts/modules/`) with valid package metadata.
-7. **Git Repository Initialization (`--git-init`):** Initializes a fresh Git repository on branch `main`, generates a comprehensive production `.gitignore`, and stages initial governance files (`git add .`).
-8. **Automated Post-Run Residual & Token Audit:** Scans all generated files to guarantee **zero unreplaced `{{...}}` tokens** and **zero legacy template tokens** remain, printing `[PASS]` confirmations.
-
-### Daily Operator Trigger Matrix
-
-| Operator Goal | Exact Trigger / Command | Expected Output / Gate |
-|---|---|---|
-| **New Project Bootstrapper** | `.\bootstrap.ps1 -ProjectId "<new-repo>"` (or `./bootstrap.sh --project-id <new-repo>`) | `.venv`, dev tools, pre-commit hooks, configured governance suite, and VS Code opened. |
-| **Prompt Refiner (Pre-Build)** | `Refine Prompt: <plain English idea>` | Structured Principal Architect prompt + `docs/BUSINESS_BRIEF.md` draft via [`modular_prompt.md`](modular_prompt.md) Sec 1. |
-| **Phase -1 Architect PLAN Mode** | Upload `URD.md` / `PRD.md` / `docs/BUSINESS_BRIEF.md` or send initial prompt | 5-artifact plan (gap analysis, model/pricing, trade-off matrix, FinOps budget, domain contract) + `APPROVED` halt gate. |
-| **Read-Only Forensic Audit** | `Run Read-Only Forensic Audit` (`AUDIT ONLY` Mode) | 5-pillar inspection written exclusively to `Forensics.md` with `APPROVED` halt gate; zero `src/`/`tests/` edits. |
-| **Mid-Build Change Request** | `Change Request: <requirement>` (`CR-GUARD` Mode) | Enforces `CR-GATE-1`..`4` (baseline green lock, additive-only check, blast-radius `APPROVED` gate, regression + `CR-XXX` log). |
+- **`GREEN` (`#1b5e20`, Risk 1):** `APPROVE_STANDARD_PAYOUT` — `net_payout_usd <= 2500.00`, `citation_confidence >= 0.90`, `policy_active == True`, `missing_docs == False`.
+- **`YELLOW` (`#b26a00`, Risk 2):** `REQUEST_SUPPORTING_DOCS`, `DENY_POLICY_EXCLUSION` — deterministic missing-doc request or verbatim exclusion denial.
+- **`RED` (`#c62828`, Risk 3–4):** `ESCALATE_ADJUSTER_REVIEW` (Risk 3), `REFER_SIU_FRAUD_INVESTIGATION` (Risk 4) — requires human adjuster/SIU review and rollback/escalation steps.
+- **`QUARANTINE` (`#4a0007`, Risk 5):** `QUARANTINE_CLAIM` — fail-closed quarantine on unlisted `ActionType`, prompt injection, or missing mandatory mitigation.
 
 ---
 
-## 4. The First 5 Minutes After Cloning (Quick-Start Guide)
+## 2. Key Architectural Highlights & Guardrail Defense Matrix
 
-Whether you are a human engineer or an autonomous AI coding agent, follow this exact sequence immediately after running `init_project.py`:
-
-1. **Inspect Configuration & Repository Map:**
-   - Copy `.env.example` to `.env` (`cp .env.example .env` on Linux/macOS, or `Copy-Item .env.example .env` on Windows PowerShell).
-   - Configure secrets: `GEMINI_API_KEY`, `PLAN_SIGNING_SECRET`, `MCP_API_KEY`, and optional `OPENROUTER_API_KEY`.
-   - Review [`PROJECT_MAP.md`](PROJECT_MAP.md) to familiarize with the module layout and target file responsibilities without running full directory scans.
-2. **Review Domain Action Permits in `GEMINI.md`:**
-   - Locate `[DOMAIN REFERENCE]` in Section 3.1: Replace reference cloud infrastructure verbs (`TERMINATE_INSTANCE`, `STOP_INSTANCE`, etc.) with your domain's canonical state mutations (e.g., `REVOKE_ACCESS`, `ISOLATE_HOST`, `EXECUTE_TRADE`, `FLAG_TRANSACTION`).
-   - In Section 3.2: Bind those canonical action verbs to deterministic Python templates (IAM policies, CLI strings, rollback routines) ensuring zero LLM command synthesis.
-3. **Align Living Roadmap in `Enterprise_Blueprint.md` & Initialize Ledgers:**
-   - In Phase 2.1: Adjust domain model filenames under `src/{{PACKAGE_NAME}}/models/` and heuristics under `src/{{PACKAGE_NAME}}/heuristics/`.
-   - In Phase 5: Adjust registered MCP tools and prompts under `{{MCP_URI_PREFIX}}://...`.
-   - Maintain [`AUDIT_REMEDIATION_LOG.md`](AUDIT_REMEDIATION_LOG.md) to log all completed features, architectural changes, and security remediations throughout the build lifecycle.
-4. **Execute Phase 0.1 Forensic Baseline Audit:**
-   - Run the Phase 0.1 audit evaluating your repository across the 10 enterprise dimensions and generate `Blueprint_Repo_Baseline_AuditReport.md`.
-   - Mark `[x]` on Phase 0.1 in `Enterprise_Blueprint.md` only after verifying all hyperlinks and document contracts.
-5. **Begin Phase 1 Modular Build:**
-   - Author `pyproject.toml` (Task 1.1) and verify editable installation (`pip install -e ".[dev]"`).
+| Threat / Failure Mode | Deterministic Defense |
+|---|---|
+| **LLM Payout / Clause Hallucination** | `GuardrailEngine` unconditionally overwrites `execution_payload` fields using Python math and retrieved clauses. |
+| **Memory Exhaustion (`> 2048MB` RAM)** | SQLite FTS5 + `numpy` (~50MB RAM), 10MB streaming body cap (HTTP 413), `1750MB` RAM watchdog, `8192` token cap. |
+| **SQLite Writer Starvation / Locks** | WAL mode (`PRAGMA journal_mode=WAL`), lock-free MVCC reads, per-op `filelock.FileLock` writes offloaded via `asyncio.to_thread()`. |
+| **Replay / Tampering / Auth Timing** | Canonical JSON HMAC-SHA256, `TTL <= 300s`, `plan_id` idempotency, `hmac.compare_digest()`, `?apiKey=***` log filter. |
 
 ---
 
-## 5. Post-Bootstrap Domain Customization Protocol
+## 3. Tech Stack & Rationale (Target Phase 1+ Inventory)
 
-After running [`init_project.py`](init_project.py), engineers must manually customize **five domain-specific sections** to align the governance suite with their project's domain requirements (e.g., healthcare informatics, cybersecurity, financial trading):
+*Note: Phase 0 establishes architecture and specifications; package dependencies are installed in Phase 1 (`pyproject.toml`).*
 
-1. **[`GEMINI.md`](GEMINI.md) Section 3.1 (`ActionType` Enum Allowlist):**
-   - Replace the reference FinOps cloud infrastructure actions (`TERMINATE_INSTANCE`, `STOP_INSTANCE`, `MODIFY_S3_LIFECYCLE`, etc.) with your domain's canonical state mutations (e.g., `BLOCK_IP`, `REVOKE_CREDENTIAL`, `ISOLATE_NODE`, `FLAG_TRANSACTION`).
-2. **[`GEMINI.md`](GEMINI.md) Section 3.2 (`Deterministic Execution Overwriting`):**
-   - Bind each canonical action verb to deterministic Python template functions (IAM policies, API execution payloads, rollback commands), ensuring the LLM never synthesizes executable commands directly.
-3. **[`GEMINI.md`](GEMINI.md) Section 3.8 (`[Reference Domain Implementation: Cloud FinOps & SRE]`):**
-   - Replace reference FinOps heuristics (EC2 CPU/memory floors, S3 object size thresholds) with your domain's specific safety bounds (e.g., maximum transaction velocity, blast-radius container caps, patient data redaction rules).
-4. **[`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) Phases 2–4 (`Domain Heuristics & Guardrails`):**
-   - Replace the reference FinOps heuristics (EC2, RDS, S3, EBS, EIP rules) with your domain's deterministic rule engines, automated rollback generators, and catalog lookup structures.
-5. **[`Enterprise_Blueprint.md`](Enterprise_Blueprint.md) Phase 5 (Tasks 5.5–5.7: `MCP Tools, Prompts & Resources`):**
-   - Register your domain-specific tools, prompts, and resources under `{{MCP_URI_PREFIX}}://...`.
+- **Validation & Config:** `pydantic` v2 (`extra="forbid", frozen=True`), `pydantic-settings` — strict zero-hallucination data contracts.
+- **Hybrid RAG:** SQLite FTS5 (BM25) + `numpy` dense cosine similarity + `pypdf` — ~50MB RAM footprint, avoiding PyTorch/Chroma OOM risk under the `2048MB` ceiling.
+- **Transport & CLI:** `fastapi`, `uvicorn`, `starlette`, `click`, `httpx` — async non-blocking `/v1/sse` + `stdio` JSON-RPC 2.0 + CLI.
+- **Persistence & Locking:** `sqlite3` (WAL mode) + `filelock` — zero external SaaS DB dependencies.
+- **Observability & Quality:** `opentelemetry-api`, `opentelemetry-sdk`, `ruff`, `mypy`, `pytest`, `pytest-asyncio`, `pytest-cov`, `pytest-timeout`.
 
 ---
 
-## 6. Verification & Integrity Checklist
+## 4. Repository Structure & Specifications Hub
 
-Whenever you modify any document within this governance suite, run the following verification checks:
-* [x] **Zero Broken Links:** Ensure all relative markdown hyperlinks point to valid, existing repository paths.
-* [x] **Strict Invariant Parity:** Ensure every security invariant in `GEMINI.md` is mapped to an explicit verification task in `Enterprise_Blueprint.md`.
-* [x] **Non-Destructive Debug Logging:** Never renumber or remove historical loophole entries (`GEM-LH-*` or `EBP-LH-*`) in `Blueprint_Debug_Log.md`.
-* [x] **Zero-Hallucination Gate:** Never claim tests pass or modules exist until physical code files are written, executed, and verified on disk.
-* [x] **Anti-Test-Cheating Compliance:** Include verbatim pytest terminal output lines showing passed counts and code coverage ($\ge 90\%$); never mock internal logic or weaken assertions.
-* [x] **3-Strike Circuit Breaker:** Immediately halt, record forensic RCA in `Blueprint_Debug_Log.md`, and escalate if 3 consecutive failures occur on the same command.
+### Core Specifications (`docs/`)
+- [Business Brief](docs/BUSINESS_BRIEF.md) — Approved domain requirements, `ActionType` Enum, and thresholds.
+- [User Requirements Document (URD)](docs/URD.md) — Target personas, workflows, and user expectations.
+- [Product Requirements Document (PRD)](docs/PRD.md) — KPIs, FS-1 to FS-8, and v1 scope boundaries.
+- [Technical Requirements Document (TRD)](docs/TRD.md) — Exact Pydantic v2 contracts, payout math, HMAC formulas, and MCP specs.
+- [System Architecture](docs/ARCHITECTURE.md) — Sequential Mermaid C4, HITL governance, and SQLite MVCC diagrams.
+
+### Governance, Audits & Logs
+- [GEMINI.md](GEMINI.md) — Universal Enterprise Master Handbook & Veritas Claims domain invariants.
+- [Enterprise Blueprint](Enterprise_Blueprint.md) — 12-phase engineering roadmap and checklist.
+- [Project Map](PROJECT_MAP.md) — Compact repository file-to-symbol index.
+- [Architect Cheatsheet](CHEATSHEET.md) — Executive hook, module table, and 12 interview Q&As.
+- [Baseline Audit Report](Blueprint_Repo_Baseline_AuditReport.md) — 10-dimension repository baseline grades.
+- [Audit & Remediation Ledger](AUDIT_REMEDIATION_LOG.md) — Chronological changes & Build Token/Cost FinOps Ledger.
+- [Debug & Loophole Log](Blueprint_Debug_Log.md) — Forensic edge-case and incident registry.
+- [Modular Prompt Registry](modular_prompt.md) — Centralized PromptOps catalog.

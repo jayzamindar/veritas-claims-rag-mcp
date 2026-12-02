@@ -1,0 +1,49 @@
+{
+  "auto": {
+    "policy_type": "auto",
+    "display_name": "Personal Auto Collision & Liability",
+    "default_coverage_limit_usd": 25000.0,
+    "default_deductible_usd": 500.0,
+    "default_coinsurance_pct": 1.0,
+    "standard_exclusions": [
+      "commercial racing",
+      "intentional damage",
+      "unlicensed driver"
+    ]
+  },
+  "homeowners": {
+    "policy_type": "homeowners",
+    "display_name": "Homeowners Property & Casualty",
+    "default_coverage_limit_usd": 100000.0,
+    "default_deductible_usd": 1000.0,
+    "default_coinsurance_pct": 0.9,
+    "standard_exclusions": [
+      "earth movement",
+      "nuclear hazard",
+      "intentional loss"
+    ]
+  },
+  "renters": {
+    "policy_type": "renters",
+    "display_name": "Renters Personal Property",
+    "default_coverage_limit_usd": 20000.0,
+    "default_deductible_usd": 250.0,
+    "default_coinsurance_pct": 1.0,
+    "standard_exclusions": [
+      "commercial business property",
+      "intentional damage"
+    ]
+  },
+  "commercial_property": {
+    "policy_type": "commercial_property",
+    "display_name": "Commercial Property & Equipment",
+    "default_coverage_limit_usd": 250000.0,
+    "default_deductible_usd": 2500.0,
+    "default_coinsurance_pct": 0.8,
+    "standard_exclusions": [
+      "wear and tear",
+      "war or civil commotion",
+      "pollution"
+    ]
+  }
+}
