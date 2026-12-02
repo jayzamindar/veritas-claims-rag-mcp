@@ -1,0 +1,42 @@
+services:
+  veritas-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: veritas-claims-rag-mcp:latest
+    container_name: veritas-claims-rag-mcp
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2048m
+    ports:
+      - "8080:8080"
+    environment:
+      ENVIRONMENT: production
+      REQUIRE_AUTH: "true"
+      PORT: "8080"
+      DB_PATH: /app/data/veritas_ledger.db
+      AUDIT_LOG_DIR: /app/audit_logs
+      PLAN_SIGNING_SECRET: ${PLAN_SIGNING_SECRET:?PLAN_SIGNING_SECRET must be set}
+      VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET: ${VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET:?VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET must be set}
+      MCP_API_KEY: ${MCP_API_KEY:?MCP_API_KEY must be set}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - veritas_data:/app/data
+      - veritas_audit_logs:/app/audit_logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  veritas_data:
+  veritas_audit_logs:
