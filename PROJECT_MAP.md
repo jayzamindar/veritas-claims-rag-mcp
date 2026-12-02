@@ -7,6 +7,7 @@
 - `Enterprise_Blueprint.md` — 12-phase engineering roadmap & checklist
 - `README.md` — Navigation hub, 4-tier HITL graph, stack inventory
 - `CHEATSHEET.md` — Executive hook, module table, 12 interview Q&As
+- `INTERVIEW.md` — 60s pitch, 8–10m screen-share walkthrough, 18 Q&As & checklist
 - `modular_prompt.md` — Centralized PromptOps registry
 - `AUDIT_REMEDIATION_LOG.md` — Feature/remediation ledger & Build Token/Cost FinOps Ledger
 - `Forensics.md` — 5-pillar post-release forensic scorecard & Business Brief traceability matrix

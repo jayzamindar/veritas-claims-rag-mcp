@@ -122,6 +122,7 @@ flowchart TD
 - [Enterprise Blueprint](Enterprise_Blueprint.md) — 12-phase engineering roadmap and checklist.
 - [Project Map](PROJECT_MAP.md) — Compact repository file-to-symbol index.
 - [Architect Cheatsheet](CHEATSHEET.md) — Executive hook, module table, and 12 interview Q&As.
+- [Interview Guide](INTERVIEW.md) — 60-second pitch, 8–10 minute screen-share walkthrough, 18 Q&As, and pre-call checklist.
 - [Baseline Audit Report](Blueprint_Repo_Baseline_AuditReport.md) — 10-dimension repository baseline grades.
 - [Production Readiness Report](Blueprint_Production_Readiness_Report.md) — 8-pillar SRE production sign-off (`100 / 100 PASS`).
 - [Audit & Remediation Ledger](AUDIT_REMEDIATION_LOG.md) — Chronological changes & Build Token/Cost FinOps Ledger.
