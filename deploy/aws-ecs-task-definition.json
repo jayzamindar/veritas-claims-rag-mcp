@@ -1,0 +1,114 @@
+{
+  "family": "veritas-claims-rag-mcp",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/veritas-claims-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/veritas-claims-ecs-task-role",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "containerDefinitions": [
+    {
+      "name": "veritas-claims-rag-mcp",
+      "image": "veritas-claims-rag-mcp:latest",
+      "essential": true,
+      "user": "10001:10001",
+      "readonlyRootFilesystem": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "ENVIRONMENT", "value": "production" },
+        { "name": "REQUIRE_AUTH", "value": "true" },
+        { "name": "DB_PATH", "value": "/app/data/veritas_ledger.db" },
+        { "name": "AUDIT_LOG_DIR", "value": "/app/audit_logs" },
+        { "name": "AUDIT_LOG_MAX_RETENTION_DAYS", "value": "30" },
+        { "name": "AUDIT_LOG_MAX_SIZE_MB", "value": "500" },
+        { "name": "GEMINI_MODEL_NAME", "value": "gemini-3.8-flash-high" }
+      ],
+      "secrets": [
+        {
+          "name": "PLAN_SIGNING_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:veritas-claims/plan-signing-secret"
+        },
+        {
+          "name": "VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:veritas-claims/webhook-secret"
+        },
+        {
+          "name": "MCP_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:veritas-claims/mcp-api-key"
+        }
+      ],
+      "mountPoints": [
+        {
+          "sourceVolume": "veritas-data",
+          "containerPath": "/app/data",
+          "readOnly": false
+        },
+        {
+          "sourceVolume": "veritas-audit-logs",
+          "containerPath": "/app/audit_logs",
+          "readOnly": false
+        },
+        {
+          "sourceVolume": "tmp-ephemeral",
+          "containerPath": "/tmp",
+          "readOnly": false
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=3)\""
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 10
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/veritas-claims-rag-mcp",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "name": "veritas-data",
+      "efsVolumeConfiguration": {
+        "fileSystemId": "<EFS_FILESYSTEM_ID>",
+        "transitEncryption": "ENABLED",
+        "authorizationConfig": {
+          "accessPointId": "<EFS_DATA_ACCESS_POINT_ID>",
+          "iam": "ENABLED"
+        }
+      }
+    },
+    {
+      "name": "veritas-audit-logs",
+      "efsVolumeConfiguration": {
+        "fileSystemId": "<EFS_FILESYSTEM_ID>",
+        "transitEncryption": "ENABLED",
+        "authorizationConfig": {
+          "accessPointId": "<EFS_AUDIT_ACCESS_POINT_ID>",
+          "iam": "ENABLED"
+        }
+      }
+    },
+    {
+      "name": "tmp-ephemeral"
+    }
+  ]
+}

@@ -9,6 +9,8 @@
 - `CHEATSHEET.md` — Executive hook, module table, 12 interview Q&As
 - `modular_prompt.md` — Centralized PromptOps registry
 - `AUDIT_REMEDIATION_LOG.md` — Feature/remediation ledger & Build Token/Cost FinOps Ledger
+- `Forensics.md` — 5-pillar post-release forensic scorecard & Business Brief traceability matrix
+- `CHANGELOG.md` — `v1.0.0` release capabilities, test/coverage proof & `$0.49` FinOps summary
 - `Blueprint_Debug_Log.md` — Forensic edge-case & incident registry
 - `Blueprint_Repo_Baseline_AuditReport.md` — 10-dimension baseline audit
 - `docs/BUSINESS_BRIEF.md` — Approved Veritas Claims business brief
@@ -25,7 +27,7 @@
 - `.env.example` / `uv.lock` — Clean env template & deterministic lockfile
 - `.github/workflows/ci.yml` — Matrix CI (Py 3.13 blocking + 3.14 non-blocking), `ruff`, `mypy`, `pytest >= 90%`, `pip-audit`, PEP 639 license gate, scoped secret scan
 - `Dockerfile` / `Dockerfile.serverless` / `docker-compose.yml` / `docker-compose.prod.yml` / `.dockerignore` — Non-root `sentinel` (`UID 10001`), `read_only: true`, `2048m` cap, persistent SQLite/audit volumes
-- `deploy/veritas-claims-rag-mcp-deploy.sh` / `deploy/serverless-container.yaml` — Turnkey cloud deploy script (`--dry-run`, `--validate`) & Knative/Cloud Run scale-to-zero manifest
+- `deploy/veritas-claims-rag-mcp-deploy.sh` / `deploy/serverless-container.yaml` / `deploy/aws-ecs-task-definition.json` / `deploy/azure-container-app.yaml` / `deploy/gcp-cloud-run.yaml` — Turnkey cloud deploy script & AWS ECS Fargate, Azure Container Apps, GCP Cloud Run, and Knative manifests
 - `config/policy_mappings.json` — Deterministic policy catalog (`auto`, `homeowners`, `renters`, `commercial_property`)
 - `prompts/modules/` — Runtime PromptOps modules (`system_core`, `fallback_parser`, `claims_intake`, `coverage_exclusion_rag`, `siu_fraud_triage`, `guardrails_payout`)
 - `src/veritas_claims_rag_mcp/__init__.py` — Package root & compatibility shims

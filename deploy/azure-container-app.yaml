@@ -1,0 +1,92 @@
+apiVersion: 2024-03-01
+location: <AZURE_REGION>
+name: veritas-claims-rag-mcp
+type: Microsoft.App/containerApps
+identity:
+  type: UserAssigned
+  userAssignedIdentities:
+    /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/veritas-claims-identity: {}
+properties:
+  managedEnvironmentId: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.App/managedEnvironments/veritas-claims-env
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: false
+      targetPort: 8080
+      transport: auto
+    secrets:
+      - name: plan-signing-secret
+        keyVaultUrl: https://<KEY_VAULT_NAME>.vault.azure.net/secrets/plan-signing-secret
+        identity: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/veritas-claims-identity
+      - name: webhook-secret
+        keyVaultUrl: https://<KEY_VAULT_NAME>.vault.azure.net/secrets/veritas-claims-rag-mcp-webhook-secret
+        identity: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/veritas-claims-identity
+      - name: mcp-api-key
+        keyVaultUrl: https://<KEY_VAULT_NAME>.vault.azure.net/secrets/mcp-api-key
+        identity: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/veritas-claims-identity
+  template:
+    scale:
+      minReplicas: 0
+      maxReplicas: 10
+    containers:
+      - name: veritas-claims-rag-mcp
+        image: veritas-claims-rag-mcp:latest
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          readOnlyRootFilesystem: true
+        resources:
+          cpu: 1.0
+          memory: 2048Mi
+        env:
+          - name: ENVIRONMENT
+            value: production
+          - name: REQUIRE_AUTH
+            value: "true"
+          - name: DB_PATH
+            value: /app/data/veritas_ledger.db
+          - name: AUDIT_LOG_DIR
+            value: /app/audit_logs
+          - name: AUDIT_LOG_MAX_RETENTION_DAYS
+            value: "30"
+          - name: AUDIT_LOG_MAX_SIZE_MB
+            value: "500"
+          - name: GEMINI_MODEL_NAME
+            value: gemini-3.8-flash-high
+          - name: PLAN_SIGNING_SECRET
+            secretRef: plan-signing-secret
+          - name: VERITAS_CLAIMS_RAG_MCP_WEBHOOK_SECRET
+            secretRef: webhook-secret
+          - name: MCP_API_KEY
+            secretRef: mcp-api-key
+        volumeMounts:
+          - volumeName: veritas-data
+            mountPath: /app/data
+          - volumeName: veritas-audit-logs
+            mountPath: /app/audit_logs
+          - volumeName: tmp-ephemeral
+            mountPath: /tmp
+        probes:
+          - type: Startup
+            httpGet:
+              path: /v1/health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 6
+          - type: Liveness
+            httpGet:
+              path: /v1/health
+              port: 8080
+            periodSeconds: 30
+            timeoutSeconds: 5
+    volumes:
+      - name: veritas-data
+        storageType: AzureFile
+        storageName: veritas-data-share
+      - name: veritas-audit-logs
+        storageType: AzureFile
+        storageName: veritas-audit-share
+      - name: tmp-ephemeral
+        storageType: EmptyDir

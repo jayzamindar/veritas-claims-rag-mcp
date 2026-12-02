@@ -157,6 +157,15 @@ Key Knative/Kubernetes controls in `deploy/serverless-container.yaml`:
 - `resources.limits.memory: 2048Mi`, `cpu: "2"`; `resources.requests.memory: 512Mi`, `cpu: "500m"`
 - `startupProbe` and `livenessProbe` targeting `GET /health` on port `8080`
 
+### 4.3 Turnkey Multi-Cloud Manifests (AWS ECS Fargate, Azure Container Apps, Google Cloud Run)
+All three managed-cloud manifests enforce `veritas-claims-rag-mcp:latest`, non-root `UID 10001`, `readOnlyRootFilesystem: true`, `2048MB` (`2048Mi`) memory limit, `/v1/health` probe, and secret-store references (no plaintext secrets):
+
+| Cloud Provider | Manifest | Secret Store & Probe |
+| :--- | :--- | :--- |
+| **AWS ECS Fargate** | [`deploy/aws-ecs-task-definition.json`](../deploy/aws-ecs-task-definition.json) | AWS Secrets Manager ARNs + `/v1/health` `healthCheck` |
+| **Azure Container Apps** | [`deploy/azure-container-app.yaml`](../deploy/azure-container-app.yaml) | User-Assigned Managed Identity + Key Vault `keyVaultUrl` + `/v1/health` probes |
+| **Google Cloud Run** | [`deploy/gcp-cloud-run.yaml`](../deploy/gcp-cloud-run.yaml) | GCP Secret Manager `secretKeyRef` + `/v1/health` `startupProbe`/`livenessProbe` |
+
 ---
 
 ## 5. GitHub Actions OIDC CI/CD Pipeline
