@@ -9,6 +9,7 @@
 - `CHEATSHEET.md` — Executive hook, module table, 12 interview Q&As
 - `INTERVIEW.md` — 60s pitch, 8–10m screen-share walkthrough, 18 Q&As & checklist
 - `modular_prompt.md` — Centralized PromptOps registry
+- `BUILD_PROMPT.md` — Copy-pasteable Phase -1 through Phase 12 build prompt chain (`v1.0.0`)
 - `AUDIT_REMEDIATION_LOG.md` — Feature/remediation ledger & Build Token/Cost FinOps Ledger
 - `Forensics.md` — 5-pillar post-release forensic scorecard & Business Brief traceability matrix
 - `CHANGELOG.md` — `v1.0.0` release capabilities, test/coverage proof & `$0.49` FinOps summary
